@@ -1,0 +1,4 @@
+PASS: no zero for 0 <= n <= 10^2520
+Modulus for k: 17^2100
+Smallest surviving n has 2585 digits.
+SHA256 of the decimal n (no newline): b9f94e8d265726e9ec5364bcc5f466ea9565a98b95879379caf85724b182b8ae
