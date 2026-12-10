@@ -26,7 +26,9 @@ n = 1 on. Within one period, u(n) = 0 mod M only for n = 753204 mod M. (u(0) = 1
 zero.)
 
 So a zero n satisfies n = 753204 mod M. In particular **23 divides n**, and n = 36 mod 48.
-The primes 5 and 11 are what force 23 | n: mod 1008 alone, or with 23 alone, it is not forced.
+In fact the smaller modulus 1104 = 48 · 23 already suffices. Mod 1104, u is periodic from n = 1
+with period dividing 255,024, and every zero mod 1104 in a period has 23 | n and n = 36 mod 48
+(the script checks this too). Mod 23 alone or mod 16 · 23 alone does not force it.
 
 ## Step 2: if 23 | n and n = 36 mod 48, then u(n) != 0 (proof)
 
@@ -71,6 +73,7 @@ Steps 1 and 2 together rule out every n >= 0. ∎
 
 - checks the recurrence against the closed form for n < 40;
 - runs the recurrence mod M, checks that the state repeats after M steps, and checks the zero set is {753204};
+- does the same mod 1104 over the period 255,024 and checks every zero has 23 | n and n = 36 mod 48;
 - checks A^24 = B^24 = 1 and A^18 = B^18 = i mod 23;
 - as an illustration of Step 2, checks v_23(u(n)) = v_23(n) for 2000 random n in the class and for v_23(n) = 1..8.
 

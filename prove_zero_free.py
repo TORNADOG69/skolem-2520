@@ -44,6 +44,15 @@ def step1():
     zeros = [n for n in range(1, 1 + M) if a[n] == 0]
     assert zeros == [753204] and u(0) == 12
     assert 753204 % 23 == 0 and 753204 % 48 == 36
+    # the smaller modulus 1104 = 48*23 is already enough
+    M2, P2 = 1104, 255024
+    b = [x % M2 for x in seq[:6]]
+    for n in range(6, P2 + 8):
+        b.append(sum(c[i]*b[n-1-i] for i in range(6)) % M2)
+    assert b[1:7] == b[1+P2:7+P2]
+    z2 = [n for n in range(1, 1 + P2) if b[n] == 0]
+    assert z2 and all(n % 23 == 0 and n % 48 == 36 for n in z2)
+    print('step 1 (small modulus): every zero of u mod 1104 has 23 | n and n = 36 mod 48')
     print('step 1: u(n) = 0 mod', M, 'only for n = 753204 mod', M, '(so 23 | n, n = 36 mod 48)')
 
 def step2():
