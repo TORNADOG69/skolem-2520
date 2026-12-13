@@ -8,7 +8,7 @@ We study integer sequences
 
   u(n) = a·n + 2Re(c₁z₁ⁿ) + 2Re(c₂z₂ⁿ),  a ∈ Z, c_j = A_j + B_j·i ∈ Z[i], z_j ∈ Z[i],
 
-which satisfy a linear recurrence of order 6 (characteristic roots 1, 1, z₁, z̄₁, z₂, z̄₂). Call the root pair (z₁, z₂) *past-frontier* if N(z₁) = N(z₂) = N, the four roots z₁, z̄₁, z₂, z̄₂ are pairwise non-associate, and no Gaussian prime divides three or more of them. These are the pairs that PR #14 flagged as having four dominant roots at every place dividing N, the configuration that the known decision procedures do not cover unconditionally.
+which satisfy a linear recurrence of order 6 (characteristic roots 1, 1, z₁, z̄₁, z₂, z̄₂). Call the root pair (z₁, z₂) *past-frontier* if N(z₁) = N(z₂) = N, the four roots z₁, z̄₁, z₂, z̄₂ are pairwise non-associate, and no Gaussian prime divides three or more of them. These are the pairs that PR #14 flagged as past the known decidability frontier. Precisely: the Mignotte–Shorey–Tijdeman–Vereshchagin theorem (as presented by Bilu et al., arXiv 2501.16290, Theorem 1.4) decides Skolem for a non-degenerate LRS with at most 2 dominant roots at some place, finite or infinite, or exactly 3 at an infinite place; Bacik's refinement (Theorem 1.6 there) covers at most 4 distinct roots. Our sequences have 5 distinct roots (1, z₁, z̄₁, z₂, z̄₂). By Lemma 1 below, at each place above a prime p | N exactly two of the four z's are units, so with the root 1 there are 3 dominant roots there; at every other finite place there are 5; at the infinite place there are 4. So neither theorem applies. (A Gaussian prime dividing three of the four roots would leave 2 dominant roots at its place, which is why that case is excluded.)
 
 **Lemma 1 (structure).** For a past-frontier pair, N is odd, every prime p | N is ≡ 1 mod 4, and if p^v ‖ N with p = ππ̄, each z_j is divisible by exactly one of π, π̄, to the power v.
 
@@ -120,9 +120,10 @@ The Main Theorem follows from Theorems 7 and 9. Consequences:
 ## 8. Relation to the literature (as far as checked)
 
 - The anchor step is Skolem's p-adic method (Skolem 1934; Mahler, Lech): on a residue class mod p − 1, u is a p-adic analytic function, and S_k = 0 forces its only zero there to be n = 0. The pinning step is a congruence argument of the kind in the "Skolem conjecture" (exponential local-global principle, Bertók–Hajdu). Theorem 5 of PR #20 (ΣA = 0 at a Fermat prime) is likely folklore.
-- Bilu, Luca, Nieuwveld, Ouaknine, Purser, Worrell, "Skolem Meets Schanuel" (arXiv 2204.13417) give an algorithm for the Skolem Problem for *simple* LRS, whose termination assumes the Skolem conjecture (exponential local-global principle) and the p-adic Schanuel conjecture. Its certificates are the same two kinds used here: a congruence that pins the possible zeros to finitely many classes, and a p-adic argument on each class. Two differences: (1) the sequences here are not simple (the root 1 is double because of the a·n term), so that algorithm does not apply to them as stated; (2) the certificates here are unconditional, and for the families in sections 4 to 7 they come with an explicit or proved-to-exist prime rather than a search whose termination is conjectural. In the other direction, our families are thin (positive codimension in coefficient space), while their algorithm targets every simple LRS.
+- Bilu, Luca, Nieuwveld, Ouaknine, Purser, Worrell, "Skolem Meets Schanuel" (arXiv 2204.13417) give an algorithm for the Skolem Problem for *simple* LRS, whose termination assumes the Skolem conjecture (exponential local-global principle) and the p-adic Schanuel conjecture. As we understand it, its certificates combine the same two ingredients used here: a congruence that pins the possible zeros to finitely many classes, and a p-adic argument on each class. Two differences: (1) the sequences here are not simple (the root 1 is double because of the a·n term), so that algorithm does not apply to them as stated; (2) the certificates here are unconditional, and for the families in sections 4 to 7 they come with an explicit or proved-to-exist prime rather than a search whose termination is conjectural. In the other direction, our families are thin (positive codimension in coefficient space), while their algorithm targets every simple LRS.
+- Bilu et al., "Skolem Problem for Linear Recurrence Sequences with 4 Dominant Roots" (arXiv 2501.16290, 2025) is an exposition of the unconditional decidability results (Mignotte–Shorey–Tijdeman, Vereshchagin, Bacik). It contains no family results of our kind, and as explained in section 1 our sequences lie outside its hypotheses.
 - Bacik, Ouaknine, Purser, Worrell, "On the p-adic Skolem Problem" (STACS 2026) ask whether for every LRS some prime has only rational p-adic zeros. In each family above, at the certifying prime, the only p-adic zero in each allowed class mod p − 1 is n = 0, and the other classes are excluded by congruences mod p − 1: a certificate of exactly the multi-prime shape of their Theorem 20.
-- We did not find Theorems 7, 9 or 10 in the sources checked (the Skolem survey, Skolem Meets Schanuel, the LICS 2022 and STACS 2026 papers, the prime-powers paper 2006.07432, MFCS 2025). That is not a novelty claim; an expert should check.
+- We did not find Theorems 7 or 9, or anything like the families here, in the sources checked (the Skolem survey, Skolem Meets Schanuel, Bilu et al. 2025, the LICS 2022 and STACS 2026 papers, the prime-powers paper 2006.07432, MFCS 2025). That is not a novelty claim; an expert should check.
 
 ## 9. What is new and what is known
 
@@ -134,7 +135,7 @@ Known (standard or in the literature):
 
 Possibly new (not found in the sources in section 8; an expert should confirm):
 - Theorem 7 (level anchor): combining a 2-adic pinning at level t with an anchor condition imposed only on the odd multiples of m·2^(t−1), so that the anchor condition becomes a statement about 2^e-th power characters.
-- Theorem 10's exact description of which 2^e-power-character patterns occur, in particular Γ ∩ F^(×2^e) = ⟨i⟩Γ^(2^e).
+- Theorem 10 is a routine application of Kummer theory and Chebotarev (independence of power-residue characters), likely known in some form; what may be new is only its use here to decide which families exist.
 - Theorem 9 and the Main Theorem: every past-frontier equal-norm pair, square norms included, carries an explicit infinite zero-free family, at a level that is computed exactly and is sharp.
 - The finite-list counts (2,278 of 4,851) and the PR #19 lattices are computations, not theorems of independent interest.
 
@@ -147,7 +148,9 @@ Not new and not claimed: any decision procedure, any result on the Hard preset o
   - The 2,278 certificates of section 3 (given Theorem A, the digit lemma of PRs #6 and #12 behind ẑ, and the exact check of n < 64).
   - PR #19's family theorem and its 38 rank-3 families (section 4), including the quadratic-character explanation of the 14 at r = D/2.
   - Lemma 1, Theorems 7, 9, 9′, 10, the Main Theorem and the three examples (sections 1, 5 to 7). Theorem 10 uses standard Kummer theory and Chebotarev.
+- **Re-derived by hand (Dec 14):** Lemma 1, the 2-adic pinning in Theorem 7, the A- and B-type closed forms, both directions of Theorem 10 (including χ(i) = 1 and Γ ∩ F^(×2^e) = ⟨i⟩Γ^(2^e)), the bookkeeping in Theorems 9 and 9′, and the criterion e* = 1 ⟺ z₁z₂ ∉ ⟨i, N⟩Q(i)^(×2). No error found.
 - **Computer-checked:**
+  - An extra edge test outside the checkers: the pair (−18+i, −17+6i) at e = 2 at twelve primes (17 to 3793, including p with m = 21, 27, 81 and with s = 6, so t up to 5), negative a, |B| up to 10⁶: no zero for n < 250, and 1,440 valuation tests on the allowed classes.
   - Each source PR's own checks, now all on this branch (see Reproduce): brute force over full periods agrees with the ẑ recursion; ẑ ≡ 0 mod p³ or p⁴ at every certifying prime; no zero n ≤ 200; thousands of random valuation tests; exhaustive pinning; the e* and e_B* formulas on 210 listed and 60 random pairs (prime found at the formula's level, none one level lower); Theorem 10 on 16 random three-root sets.
 - **Guess / open:**
   - Novelty (sections 8 and 9).
@@ -166,6 +169,7 @@ All checkers are standard Python 3 (PRs #18 and #19 also use sympy, #19 numpy). 
     python3 -I check_skolem_anchor_families.py               # PR #19
     python3 -I check_skolem_mod5_family.py                   # PR #20
     python3 -I check_skolem_level_anchors.py                 # PR #23, sections 5 to 7 of this note
+    python3 -I check_skolem_writeup_edge.py                  # extra edge test of the Main Theorem (m > 1, t up to 5, negative a)
 
 ## Handoff for Codex Astra 2
 
