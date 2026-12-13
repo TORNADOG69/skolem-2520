@@ -70,17 +70,20 @@ Then u(n) ≠ 0 for every n ≥ 0.
 
 Theorem 1 is p = 5 (s = 2, m = 1). The proof of Theorem 2 is the same with the inert prime 3 in place of p.
 
+**Theorem 3′ (proved).** Condition 3 can be replaced by: every z_j satisfies z_j^(2^s) ≡ 1 mod m, and Σ_j Re(c_j z_j^(2^(s−1))) ≡ 0 mod m (with gcd(N(z_j), m) = 1). Proof: for n ≡ 2^(s−1) mod 2^s, z_j^n ≡ z_j^(2^(s−1)) mod m, so u(n) ≡ a·n mod m again, and the rest is unchanged. (Zeros with n ≢ 2^(s−1) mod 2^s are already excluded by the 2-power step.) For p = 13 (m = 3) the first part just says N(z_j) ≡ 1 mod 3. With one term this forces c ≡ 0 mod m, so the gain is for k ≥ 2.
+
 **Every past-frontier pair with odd non-square norm gets a family.** If N is odd and not a square, the Jacobi symbol (·/N) is a nontrivial character mod N. Pick t with (t/N) = −1; by Dirichlet there is a prime p ≡ 1 mod 4 with p ≡ t mod N, and quadratic reciprocity gives (N/p) = (p/N) = −1. Theorem 3 at that p gives a family with free parameters in every A_j and all but one B_j. All 148 past-frontier equal-norm pairs with norm below 3000 have odd non-square norm, and the smallest such p is at most 61 for each of them.
 
 ## Labels
 
-- **Proved:** Theorems 1, 2 and 3, for any number of terms k, by the short proofs above, and that every equal-norm root pair with odd non-square norm carries a Theorem 3 family. They use only Teichmüller lifts and a congruence, and they reprove PR #18's anchor step in the case used.
+- **Proved:** Theorems 1, 2, 3 and 3′, for any number of terms k, by the short proofs above, and that every equal-norm root pair with odd non-square norm carries a Theorem 3 family. They use only Teichmüller lifts and a congruence, and they reprove PR #18's anchor step in the case used.
 - **Checked:**
   - The congruence steps, exhaustively: mod 4 for k ≤ 3 (541,184 cases), mod 8 for k ≤ 2 (2,101,248 cases).
   - The character facts, exhaustively mod p for p = 5, 13, 17, 29, 37, and z⁴ = (N(z)/3) in F_9.
   - 180 random members of Theorem 1 (k = 1, 2, 3) and 120 of Theorem 2 (k = 2, 3), coefficients up to 10⁶: anchor sum 0 mod p¹², zeros mod 4 (or 8) only in the anchor class, no zero for n < 60 by exact arithmetic, 1,500 valuation tests.
   - Controls: changing A1 by one or B1 by one breaks the hypotheses every time.
   - Of the 148 past-frontier equal-norm root pairs with norm below 3000, Theorem 1 gives a three-parameter zero-free family for 25 (norm odd and ≡ 2 or 3 mod 5), and Theorem 3 covers all 148.
+  - Theorem 3′: 36 random members at p = 13, 29, 61 with c not divisible by m, same tests.
   - Theorem 3: the 2-power pinning exhaustively for s = 2, 3, 4 (about 10.5 million cases), and 180 random members at the ten split primes from 13 to 97, with the same tests as above.
 - **Not claimed:** these are constructed families. Nothing here is an instance stated as open in the literature, and the hard preset (PRs #7–#13, #15) is untouched: both its roots −4+7i and 8+i have norm 65, divisible by 5, so Theorem 1 doesn't apply, and equal norms rule out Theorem 2, and no anchor exists for it below 3,000 (#18).
 - **Guess:** inert primes q ≡ 3 mod 4 should give a Theorem 2 analogue for every q, with the A_j in place of the B_j. Only q = 3 is done.
@@ -95,7 +98,7 @@ Theorem 1 is p = 5 (s = 2, m = 1). The proof of Theorem 2 is the same with the i
   - Theorem 3: the same at any split prime p with (N/p) = −1, using c ≡ 0 mod the odd part of p − 1 and ΣA ≡ 2^(s−2) mod 2^(s−1). Every equal-norm pair with odd non-square norm has such a p.
 - **Open:**
   - Pairs with even or square norm (none below 3000 among past-frontier pairs).
-  - Theorem 3 needs c ≡ 0 mod m. Dropping that (pinning mod m by z instead of by c) would give bigger families.
+  - Theorem 3′ drops c ≡ 0 mod m but needs z^(2^s) ≡ 1 mod m. A version with neither would need the zeros mod m pinned by a finer congruence, as PR #19's search does.
   - None of this touches a sequence someone else picked, like the hard preset. These are constructed.
-- **Next step:** try to drop condition 3 of Theorem 3 at p = 13: find conditions on c and z mod 3 so that u ≡ 0 mod 3 forces 3 | n among n ≡ 2 mod 4.
+- **Next step:** compare with the literature on Skolem's p-adic method (Mignotte, Shorey, Tijdeman; Bilu et al. 2025) to see whether these families, or the general two-step recipe (2-power congruence plus quadratic-character anchor), are already written down somewhere. If not, Theorem 3 plus the Dirichlet corollary is the cleanest thing in this repo to write up.
 - **Run the checker:** see Reproduce. It is standalone (standard library only).

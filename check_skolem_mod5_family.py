@@ -297,4 +297,44 @@ def first_p(N):
         p+=4
 ps=[first_p(norm(pq[0])) for pq in oddns]
 print(f"7c. {len(oddns)} of the {len(pairs)} past-frontier pairs below norm 3000 have odd non-square norm; each gets a Theorem 3 family, at the smallest split prime with (N/p) = -1 (largest needed: {max(ps)}). ok")
+# ---------- 8. Theorem 3' (condition 3 replaced): z_j^(2^s) = 1 mod m for every j, and sum_j Re(c_j z_j^(2^(s-1))) = 0 mod m.
+def thm3b_member(p,k,R):
+    D=p-1; s_=(D&-D).bit_length()-1; m=D>>s_; h=2**(s_-1)
+    I=[y for y in range(p) if y*y%p==p-1][0]
+    while True:
+        zs=[]
+        for _ in range(200000):
+            if len(zs)==k: break
+            z=(random.randint(-R,R),random.randint(-R,R)); N=norm(z)
+            if N>1 and N%2 and leg(N,p)==-1 and gcd(N,m)==1 and gpow(z,2**s_,m)==(1%m,0): zs.append(z)
+        e=[leg(z[0]+z[1]*I,p) for z in zs]
+        A=[random.randint(-10**5,10**5) for _ in range(k)]
+        A[0]+=(2**(s_-2)-sum(A))%2**(s_-1)
+        B=[random.randint(-10**5,10**5) for _ in range(k)]
+        B[-1]=-e[-1]*sum(e[j]*B[j] for j in range(k-1))
+        X0=gpow(zs[0],h,m)[0]
+        if gcd(X0,m)!=1: continue
+        K=sum(gmul((A[j],B[j]),gpow(zs[j],h,m),m)[0] for j in range(k))%m
+        # add delta to A0 with delta = 0 mod 2^(s-1) and delta*X0 = -K mod m
+        dlt=2**(s_-1)*((-K)*pow(X0*2**(s_-1),-1,m)%m); A[0]+=dlt
+        assert sum(gmul((A[j],B[j]),gpow(zs[j],h,m),m)[0] for j in range(k))%m==0
+        assert sum(A)%2**(s_-1)==2**(s_-2)%2**(s_-1)
+        if all(A[j]%m==0 and B[j]%m==0 for j in range(k)): continue   # want members outside Theorem 3's condition 3
+        a=random.choice([x for x in range(-199,200) if x%2 and gcd(x,p*m)==1])
+        return [((A[j],B[j]),zs[j]) for j in range(k)],a,I,D
+random.seed(5); tests=vals=0
+for p in (13,29,61):
+    for k in (2,3):   # k = 1 forces c = 0 mod m, which is Theorem 3 already
+        for _ in range(6):
+            t,a,I,D=thm3b_member(p,k,40); r=D//2
+            assert S_anchor(t,p,D,r,I)==(0,0)
+            for n in range(4*D):
+                if u_mod(n,t,a,D)==0: assert n%D==r
+            for n in range(40): assert exact_u(n,t,a)!=0
+            for _ in range(3):
+                sv=random.randrange(0,3); mm=p**(sv+1); x=(p**sv*random.randrange(1,p))%mm
+                n=r+D*(((x-r)*pow(D,-1,mm))%mm)+D*mm*random.randrange(1,10**6)
+                assert v_p(u_mod(n,t,a,p**5),p,5)==v_p(n,p,5)==sv; vals+=1
+            tests+=1
+print(f"8. Theorem 3' at p = 13, 29, 61: {tests} random members with c not divisible by m: anchor sum 0, zeros mod D only in class D/2, no zero for n < 40, {vals} valuation tests. ok")
 print(f"All checks passed. ({time.time()-T0:.0f} s)")
