@@ -337,4 +337,42 @@ for p in (13,29,61):
                 assert v_p(u_mod(n,t,a,p**5),p,5)==v_p(n,p,5)==sv; vals+=1
             tests+=1
 print(f"8. Theorem 3' at p = 13, 29, 61: {tests} random members with c not divisible by m: anchor sum 0, zeros mod D only in class D/2, no zero for n < 40, {vals} valuation tests. ok")
+# ---------- 9. Theorem 4 (any inert q = 3 mod 4, q^2 - 1 = 2^s m): eps_j = (N(z_j)/q), c_j = 0 mod m,
+# sum A = 2^(s-2) mod 2^(s-1), sum eps_j A_j = 0, a odd and prime to q m, N(z_j) odd and prime to q.
+for q in (3,7,11):   # character lemma: z^((q^2-1)/2) = (N(z)/q) in F_{q^2}
+    for x,y in itertools.product(range(q),repeat=2):
+        N=(x*x+y*y)%q
+        if N: assert gpow((x,y),(q*q-1)//2,q)==(leg(N,q)%q,0)
+def thm4_member(q,k,R):
+    D=q*q-1; s_=(D&-D).bit_length()-1; m=D>>s_
+    while True:
+        zs=[]
+        while len(zs)<k:
+            z=(random.randint(-R,R),random.randint(-R,R)); N=norm(z)
+            if N>1 and N%2 and N%q: zs.append(z)
+        e=[leg(norm(z),q) for z in zs]
+        if len(set(e))<2: continue
+        for _ in range(1000):
+            A=[m*random.randint(-10**5,10**5) for _ in range(k)]
+            A[0]=-e[0]*sum(e[i]*A[i] for i in range(1,k))
+            if sum(A)%2**(s_-1)==2**(s_-2)%2**(s_-1): break
+        else: continue
+        B=[m*random.randint(-10**5,10**5) for _ in range(k)]
+        a=random.choice([x for x in range(-199,200) if x%2 and gcd(x,q*m)==1])
+        return [((A[i],B[i]),zs[i]) for i in range(k)],a,D
+random.seed(9); tests=vals=0
+for q in (7,11,19):
+    for k in (2,3):
+        for _ in range(6):
+            t,a,D=thm4_member(q,k,30); r=D//2
+            assert S_anchor(t,q,D,r,None)==(0,0)
+            for n in range(2*D):
+                if u_mod(n,t,a,D)==0: assert n%D==r
+            for n in range(40): assert exact_u(n,t,a)!=0
+            for _ in range(3):
+                sv=random.randrange(0,3); mm=q**(sv+1); x=(q**sv*random.randrange(1,q))%mm
+                n=r+D*(((x-r)*pow(D,-1,mm))%mm)+D*mm*random.randrange(1,10**6)
+                assert v_p(u_mod(n,t,a,q**5),q,5)==v_p(n,q,5)==sv; vals+=1
+            tests+=1
+print(f"9. Theorem 4 (inert q): character lemma at q = 3, 7, 11 (exhaustive); {tests} random members at q = 7, 11, 19: anchor sum 0 mod q^12, zeros mod D only in class D/2, no zero for n < 40, {vals} valuation tests. ok")
 print(f"All checks passed. ({time.time()-T0:.0f} s)")
