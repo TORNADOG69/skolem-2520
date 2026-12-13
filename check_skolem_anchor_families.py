@@ -463,4 +463,69 @@ for z1,z2,p in FAMP:
             zs=[n for n in range(64) if exact_u(n,t,1)==0]
             if zs: assert zs==[0] and r==0; at0+=1
 print(f"4. {members} sequences of the PR #14 list lie in a certified class; the {at0} with a small zero have it only at n = 0, in class 0, as the theorem allows. ok")
+# 5. More primes (13, 29, 37; split, D = p-1 prime to every norm used): general search, where a residue may have several zero classes.
+def zero_sets(z1,z2,p):
+    D=Dj(p); M=D; H=M//2
+    L=lcm(M,lcm(gperiod(z1,M),gperiod(z2,M)))
+    xs1=np.zeros(L,dtype=np.int64); ys1=xs1.copy(); xs2=xs1.copy(); ys2=xs1.copy()
+    w1=(1,0); w2=(1,0)
+    for n in range(L):
+        xs1[n],ys1[n]=w1; xs2[n],ys2[n]=w2; w1=gmul(w1,z1,M); w2=gmul(w2,z2,M)
+    ns=np.arange(L)%D
+    g=np.arange(H)
+    B1,A2,B2=np.meshgrid(g,g,g,indexing='ij'); B1,A2,B2=[a.reshape(-1,1) for a in (B1,A2,B2)]
+    base=(ns[None,:]+2*(-B1*ys1[None,:])+2*(A2*xs2[None,:]-B2*ys2[None,:]))%M
+    res={}
+    for a1 in range(H):
+        U=(base+2*a1*xs1[None,:])%M
+        Z=(U==0)
+        for idx in range(Z.shape[0]):
+            cls=frozenset(int(v) for v in ns[np.nonzero(Z[idx])[0]])
+            res[(a1,int(B1[idx,0]),int(A2[idx,0]),int(B2[idx,0]))]=cls
+    return res,L
+
+MORE=[]
+for p in (13,29,37):
+    D=Dj(p); H=D//2; bad=set(fac(D))|{p}
+    for z1,z2 in pairs:
+        if any(norm(z1)%q==0 for q in bad): continue
+        lat={r:lattice_Z(z1,z2,p,r) for r in range(D)}
+        rk3=[r for r in range(D) if len(lat[r])==3]
+        if not rk3: continue
+        ZS,L=zero_sets(z1,z2,p)
+        for r in rk3:
+            K=lat[r]
+            img=set(tuple(sum(c*b[j] for c,b in zip(coef,K))%H for j in range(4)) for coef in itertools.product(range(H),repeat=3))
+            R=[x for x in img if ZS[x]==frozenset([r])]
+            if R: MORE.append((z1,z2,p,r,normal_of(K),len(R)/len(img),K,ZS))
+assert len(MORE)==14
+for z1,z2,p,r,nv,frac,K,ZS in MORE:
+    # reason: r = D/2, and z, conj(z) have opposite quadratic characters, so S(D/2) = 2 phi(i)(e1 B1 + e2 B2)
+    assert r==Dj(p)//2
+    I=[y for y in range(p) if y*y%p==p-1][0]; e=[]
+    for (a,b) in (z1,z2):
+        l1=pow((a+b*I)%p,(p-1)//2,p); l2=pow((a-b*I)%p,(p-1)//2,p)
+        assert (l1*l2)%p==p-1; e.append(1 if l1==1 else -1)
+    assert nv[0]==0 and nv[2]==0 and nv[1]!=0 and nv[3]==nv[1]*e[0]*e[1]
+covered={(z1,z2) for z1,z2,p,nv in FAMS}|{(m[0],m[1]) for m in MORE}
+assert covered==set(pairs)
+random.seed(14); tests=0
+for z1,z2,p,r,nv,frac,K,ZS in MORE:
+    D=Dj(p); H=D//2; got=0; tries=0
+    while got<3 and tries<20000:
+        tries+=1
+        co=[random.randint(-10**5,10**5) for b in K]; x=[sum(c*b[j] for c,b in zip(co,K)) for j in range(4)]
+        if ZS[tuple(a%H for a in x)]!=frozenset([r]): continue
+        got+=1; t=[((x[0],x[1]),z1),((x[2],x[3]),z2)]
+        assert all(exact_u(n,t,1)!=0 for n in range(1,100))
+        for n in range(3*D):
+            if u_mod(n,t,1,D)==0: assert n%D==r
+        for _ in range(5):
+            s=random.randrange(0,4); m2=p**(s+1); xx=(p**s*random.randrange(1,p))%m2
+            n=r+D*(((xx-r)*pow(D,-1,m2))%m2)+D*m2*random.randrange(1,10**6)
+            val=u_mod(n,t,1,p**6); vv=0
+            while val%p==0 and vv<6: val//=p; vv+=1
+            assert vv==s; tests+=1
+    assert got==3
+print(f"5. p = 13, 29, 37: 14 more rank-3 families, all at r = D/2 with the hyperplane B1 + e1 e2 B2 = 0 that the quadratic characters predict; together with p = 7 and 17, every one of the 11 root pairs carries at least one; {tests} more valuation tests on random members. ok")
 print(f"All checks passed. ({time.time()-T0:.0f} s)")
