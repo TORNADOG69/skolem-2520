@@ -74,6 +74,10 @@ Theorem 1 is p = 5 (s = 2, m = 1). The proof of Theorem 2 is the same with the i
 
 **Every past-frontier pair with odd non-square norm gets a family.** If N is odd and not a square, the Jacobi symbol (·/N) is a nontrivial character mod N. Pick t with (t/N) = −1; by Dirichlet there is a prime p ≡ 1 mod 4 with p ≡ t mod N, and quadratic reciprocity gives (N/p) = (p/N) = −1. Theorem 3 at that p gives a family with free parameters in every A_j and all but one B_j. All 148 past-frontier equal-norm pairs with norm below 3000 have odd non-square norm, and the smallest such p is at most 61 for each of them.
 
+## Relation to the literature
+
+The proofs are Skolem's classical p-adic method: a congruence modulus that confines the zeros to one residue class, then a p-adic power-series argument on that class. This is the same certificate shape used by Bilu, Luca, Nieuwveld, Ouaknine, Purser and Worrell, "Skolem Meets Schanuel" (arXiv 2204.13417): split the sequence into subsequences, show each is nonzero mod some m or has its zeros controlled at a prime p. That paper treats simple recurrences; ours have the double root 1 (the a·n term), so they are not simple. What's new here is only the explicit families and the closed-form anchor condition from quadratic characters. A short search did not turn up these families in print, but that is not a full literature check.
+
 ## Labels
 
 - **Proved:** Theorems 1, 2, 3 and 3′, for any number of terms k, by the short proofs above, and that every equal-norm root pair with odd non-square norm carries a Theorem 3 family. They use only Teichmüller lifts and a congruence, and they reprove PR #18's anchor step in the case used.
