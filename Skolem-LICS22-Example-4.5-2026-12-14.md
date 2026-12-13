@@ -1,5 +1,7 @@
 # The order-8 example of Lipton et al. (LICS 2022) has zeros only at n = 0, 1, 4
 
+> **Correction (Dec 14): already known.** Bilu, Luca, Nieuwveld, Ouaknine, Purser and Worrell, "Skolem Meets Schanuel" (arXiv 2204.13417, MFCS 2022), Examples 16 and 17, already determine both zero sets with their Skolem tool: {0} for this order-6 sequence and {0, 1, 4} for the order-8 one. What this note adds is only a short hand-checkable certificate (one prime, plus the symmetry for the double zero). It is not a new decision.
+
 **Source.** R. J. Lipton, F. Luca, J. Nieuwveld, J. Ouaknine, D. Purser, J. Worrell, "On the Skolem Problem and the Skolem Conjecture", LICS 2022, Example 4.5:
 
 u(n+8) = 6u(n+7) − 25u(n+6) + 66u(n+5) − 120u(n+4) + 150u(n+3) − 89u(n+2) + 18u(n+1) − u(n), with u(0..7) = 0, 0, −48, −120, 0, 520, 624, −2016.
@@ -25,7 +27,7 @@ Nothing beyond one prime is needed: the paper's "not modular" only says that no 
   - Valuations v(u(r + 2000t)) = 1 + v(t) at 40 random t, as the proof predicts.
   - Independent certificates of the same shape at p = 4657 (period 2328) and p = 4993 (period 2496). These are the only primes below 5000 that work alone; 2657, 3313 and 4817 split the polynomial but leave one spurious class.
   - Exact integers: no other zero for −3000 ≤ n < 3000.
-- **Literature:** the paper states zeros at 0, 1, 4 and doesn't claim that's all; it doesn't call the question open either. As with Example 3.5 (PR #21), this is Skolem's standard p-adic method applied to one example. Not a shift or rescaling of anything earlier in this repo (order 8, roots in Q(√2, √−(4ρ²−1)) and relatives).
+- **Literature:** the LICS paper states zeros at 0, 1, 4 and doesn't claim that's all, but Bilu et al. ("Skolem Meets Schanuel", Example 17) already showed there are no others with the Skolem tool; see the correction at the top. As with Example 3.5 (PR #21), this is Skolem's standard p-adic method applied to one example. Not a shift or rescaling of anything earlier in this repo (order 8, roots in Q(√2, √−(4ρ²−1)) and relatives).
 - **Not claimed:** nothing about the Section 4.2 family in general; its members are defined only by their characteristic polynomial, so "the zero set" needs initial values first.
 
 ## Reproduce
