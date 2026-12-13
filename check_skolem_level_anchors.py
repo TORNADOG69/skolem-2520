@@ -284,4 +284,45 @@ for _ in range(100):
     if any(S_split(tt,17,r)!=0 for r in (4,12)): broke+=1
 assert tried>=50 and broke==tried
 print(f"7. controls: moving the constrained coefficient by one breaks the anchor ({broke} of {tried} members). ok")
+# ---------- 8. Square norms (PR #20's open item; Theorem 3 never applies since (N/p) = 1 for every p).
+def reps2(N):
+    out=[]
+    for x in range(-isqrt(N),isqrt(N)+1):
+        y2=N-x*x
+        if y2>0 and isqrt(y2)**2==y2: out.append((x,isqrt(y2)))
+    keep=[]
+    for z in out:
+        if not any(assoc(z,k) or assoc(conj(z),k) for k in keep): keep.append(z)
+    return keep
+sqp=[(R[i],R[j]) for r in range(3,1500,2) for R in [reps2(r*r)] for i in range(len(R)) for j in range(i+1,len(R)) if past_frontier(R[i],R[j])]
+P2=[p for p in range(5,5000) if p%4==1 and isprime(p)]; SQ2={p:sqrtm1(p) for p in P2}
+fam={}
+for pq in sqp:
+    N=norm(pq[0])
+    for p in P2:
+        if N%p==0: continue
+        s,m=split2(p-1); I=SQ2[p]
+        for t_ in range(3,s+1):
+            e=s-t_+1
+            ps=[psi_split(z,p,e,I) for z in pq]; pb=[psi_split(conj(z),p,e,I) for z in pq]
+            if None in ps+pb or ps!=pb: continue
+            if ps[0]%2==ps[1]%2 and ps[0]!=ps[1]: fam[pq]=(p,t_); break
+        if pq in fam: break
+assert len(fam)==len(sqp)
+# test members on the first few: A1 = A2 = m*A with the right 2-adic class, B free (both terms A-type, same group, opposite signs)
+rng=random.Random(23); mt=0
+for pq in sqp[:6]:
+    p,t_=fam[pq]; s,m=split2(p-1); D=p-1
+    for _ in range(4):
+        while True:
+            A=rng.randint(-10**5,10**5)
+            if (2*m*A)%2**(t_-1)==(2**(t_-2))%2**(t_-1): break
+        t=[((m*A,m*rng.randint(-10**5,10**5)),pq[0]),((m*A,m*rng.randint(-10**5,10**5)),pq[1])]
+        cls=[m*2**(t_-1)*kk%D for kk in range(1,2**(s-t_+1),2)]
+        for r in cls: assert S_split(t,p,r)==0
+        for n in range(2*D):
+            if u_mod(n,t,1,D)==0: assert n%D in cls
+        for n in range(20): assert exact_u(n,t,1)!=0
+        mt+=1
+print(f"8. square norms: all {len(sqp)} past-frontier equal-norm pairs with odd square norm below 1500^2 (smallest {sqp[0]}, norm {norm(sqp[0][0])}) get an A-type family (A1 = A2, B1 and B2 free) at a level t >= 3 below p = 5000; {mt} random members on six of them pass the anchor, pinning and small-n tests. ok")
 print(f"All checks passed in {time.time()-T0:.0f} s.")

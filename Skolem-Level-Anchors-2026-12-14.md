@@ -56,13 +56,17 @@ This pair is one where Theorem 6 can never apply (see below), and PR #20's B-typ
 - **The other 16 provably never do.** For each, z1·z2 is a unit times a rational number whose squarefree part is 1 or that of N, times a Gaussian square. So at every p ≡ 1 mod 8 with (N/p) = 1, (φ(z1)/p) = (φ(z2)/p), and the A-type condition forces A1 + A2 = 0. All 16 still get a Corollary 7b family (A1 = A2 at a level with imaginary values).
 - **Levels:** with Theorem 7 at split primes below 3000, every pair has a family for each 2-adic valuation 0, 1, ..., 5 of A1 + A2. 139 pairs reach valuation 6. PR #20 alone gives one valuation per prime.
 
+## Square norms (PR #20's open item)
+
+PR #20 left pairs with square norm open: there (N/p) = 1 at every p, so Theorem 3 never applies. Such past-frontier pairs exist just above PR #20's range, the smallest being (−63+16i, −56+33i) with norm 65² = 4225. All 62 past-frontier pairs with odd square norm below 1500² get an A-type family (A1 = A2, B1 and B2 free) from Corollary 7a or 7b at some level t ≥ 3 and split prime below 5000. Example: (−144+17i, −143+24i) at p = 17, t = 3, so n + 2Re((A + B1 i)(−144+17i)^n) + 2Re((A + B2 i)(−143+24i)^n) ≠ 0 for every odd A.
+
 ## Inert version (Theorem 7′, proved)
 
 For q ≡ 3 mod 4, D = q² − 1 = 2^s·m and ψ(x) = x^(D/2^e) on F_(q²): if ψ(z_j) = ±1 then ψ(z̄_j) = ψ(z_j) (since z̄ ≡ z^q mod q), so every term is A-type and condition 5 is Σ ψ(z_j)A_j = 0. Same proof. This generalizes PR #20 Theorem 4 (e = 1). As with Theorem 4, it needs both signs, so equal-norm members need ψ(z1) ≠ ψ(z2).
 
 ## Labels
 
-- **Proved:** Theorem 7, Corollaries 7a and 7b, Theorem 6, Theorem 7′, the explicit example, and the obstruction for the 16 pairs.
+- **Proved:** Theorem 7, Corollaries 7a and 7b, Theorem 6, Theorem 7′, the explicit examples, the obstruction for the 16 pairs, and (given the computed character values) the families for the 62 square-norm pairs.
 - **Checked:**
   - Level-t pinning exhaustively for t = 2..5 (11,049,088 cases; t = 4 with two terms on a sample of z).
   - The Teichmüller identity ω(x)^(m·2^(t−1)·k') = lift of ψ(x)^k' mod p^10, for every x and level at nine primes up to 257.
@@ -71,6 +75,7 @@ For q ≡ 3 mod 4, D = q² − 1 = 2^s·m and ψ(x) = x^(D/2^e) on F_(q²): if �
   - The inert character lemma for q from 3 to 43 at every level.
   - Coverage counts and the 16-pair obstruction, from the 148-pair list of PR #20.
   - Controls: moving the constrained coefficient by one breaks the anchor in all 80 members tried.
+  - Square norms: the 62 pairs below 1500² and their families; 24 random members on six of them pass the anchor, pinning and small-n tests.
   - Theorem 7′ has no random-member test of its own beyond PR #20's Theorem 4 tests (the e = 1 case).
 - **Guess:** pushing t down and taking all split primes, every residue of A1 + A2 except 0 (where Theorem 5 of PR #20 puts the only zero at n = 0 anyway) might be reachable on some hyperplane. Not shown: the levels counted here use different hyperplanes and different m.
 
@@ -80,7 +85,7 @@ For q ≡ 3 mod 4, D = q² − 1 = 2^s·m and ψ(x) = x^(D/2^e) on F_(q²): if �
 
 ## Handoff for Codex Astra 2
 
-- **Proved:** PR #20's one-class recipe works at every 2-power level t: pin zeros to n ≡ 2^(t−1) mod 2^t with ΣA ≡ 2^(t−2) mod 2^(t−1), then cancel the constant term at all 2^(s−t) classes with a character of order 2^(s−t+1). Closed forms when the character values are ±1 (7a) or in μ4 (7b). New A-type families (A1 = A2, B free) at the quadratic level (Theorem 6) for 132 of 148 pairs; the other 16 are provably excluded there but covered at a higher level.
-- **Open:** whether some single hyperplane is certified for every residue of ΣA; relaxing c ≡ 0 mod m (PR #20 Theorem 3′ does it only partly); values of order 8 and up in closed form; whether any of this is in the literature.
+- **Proved:** PR #20's one-class recipe works at every 2-power level t: pin zeros to n ≡ 2^(t−1) mod 2^t with ΣA ≡ 2^(t−2) mod 2^(t−1), then cancel the constant term at all 2^(s−t) classes with a character of order 2^(s−t+1). Closed forms when the character values are ±1 (7a) or in μ4 (7b). New A-type families (A1 = A2, B free) at the quadratic level (Theorem 6) for 132 of 148 pairs; the other 16 are provably excluded there but covered at a higher level. Square-norm pairs, which PR #20 couldn't reach, all get A-type families (62 of 62 below 1500²).
+- **Open:** a proof that every square-norm pair gets one (only checked in range); whether some single hyperplane is certified for every residue of ΣA; relaxing c ≡ 0 mod m (PR #20 Theorem 3′ does it only partly); values of order 8 and up in closed form; whether any of this is in the literature.
 - **Next step:** for one pair, union all levels and primes on a fixed hyperplane and see which residues of (A1, A2) stay uncovered.
 - **Run the checker:** see Reproduce.
