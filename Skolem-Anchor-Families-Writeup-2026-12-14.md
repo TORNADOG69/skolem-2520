@@ -1,6 +1,6 @@
 # Explicit zero-free families for order-6 recurrences with equal-norm Gaussian roots
 
-*Draft write-up of PRs #20 and #23, 2026-12-14. Not submitted or published anywhere. Constructed families, not a named open problem, and not general Skolem.*
+*Draft write-up of PRs #14 and #16 to #23, 2026-12-14. Not submitted or published anywhere. Constructed families, not a named open problem, and not general Skolem.*
 
 ## 1. Setting and main result
 
@@ -29,7 +29,55 @@ Examples (all checked by computer, proved by the theorems below):
 - (−18+i, −17+6i), N = 325: for A odd and any B₁, B₂, n + 2Re((A+B₁i)(−18+i)ⁿ) + 2Re((A+B₂i)(−17+6i)ⁿ) ≠ 0 (p = 17, t = 3).
 - (−144+17i, −143+24i), N = 145², a square norm: for A odd and any B₁, B₂, n + 2Re((A+B₁i)(−144+17i)ⁿ) + 2Re((A+B₂i)(−143+24i)ⁿ) ≠ 0 (p = 17, t = 3).
 
-## 2. The level anchor
+## 2. The anchor principle (PRs #14, #17, #18)
+
+Everything below rests on one p-adic step. Let u(n) = a·n + Σ_j 2Re(c_j z_jⁿ) with a ∈ Z and c_j, z_j ∈ Z[i], and let p be an odd prime with p ∤ a·N(c_j)·N(z_j) for all j. Put O = Z_p and D = p − 1 if p ≡ 1 mod 4 (split), and O = Z_p[i] and D = p² − 1 if p ≡ 3 mod 4 (inert). Fix φ: Z[i] → O and let ω be the Teichmüller lift, so every unit x of O is ω(x)·⟨x⟩ with ω(x)^D = 1 and ⟨x⟩ ∈ 1 + pO.
+
+**Theorem A (joint anchor, PR #18).** If, for a residue r mod D,
+
+  S(r) := Σ_j [φ(c_j)·ω(φz_j)^r + φ(c̄_j)·ω(φz̄_j)^r] = 0 exactly in O,
+
+then v_p(u(n)) = v_p(n) for every n ≥ 1 with n ≡ r mod D. So u has no zero n ≥ 1 in that class.
+
+*Proof.* For n ≡ r mod D, φ(u(n)) = a·n + S(r) + Σ (unit)·(⟨x⟩ⁿ − 1) over the 2·(number of terms) roots x. Each ⟨x⟩ⁿ − 1 = exp(n·log⟨x⟩) − 1 has valuation ≥ v_p(n) + 1 (p odd, O unramified). Since p ∤ a, v_p(u(n)) = v_p(n). ∎
+
+S(r) = 0 is decided exactly: after dividing by one term, every root of unity involved has order dividing some m with p ∤ m, so S(r) = 0 iff an explicit integer polynomial is divisible by the cyclotomic polynomial Φ_m.
+
+Special cases, in the order they were found:
+- *Inert anchor (PR #14):* p ≡ 3 mod 4 and each term vanishes on its own mod p (p | Re(c_j z_j^r)). When c̄_j/c_j ∈ {±1, ±i} this forces exact cancellation, and since z^(p+1) ≡ N(z) mod p the class can be taken mod p + 1. If every c_j is an integer and every N(z_j) is a quadratic non-residue mod p, the class r = (p+1)/2 works. This is the mechanism of the Eq 13 proof on main (p = 23, n ≡ 12 mod 24). The condition on c̄/c is needed: it fails for the Hard preset's c = 4 + i.
+- *Split anchor (PR #17):* the same at p ≡ 1 mod 4, period p − 1.
+- *Joint anchor (PR #18):* the terms cancel only together. Example: n + 2Re((−8+i)ⁿ) + 2Re((1+i)(−7+4i)ⁿ) at p = 7, r = 28 mod 48, where S = 2ζ + 2ζ⁴ = 2ζ(1 + ζ³) = 0 with ζ a primitive 6th root of unity.
+- *Level anchor (Theorem 7 below):* S(r) = 0 imposed only on the classes that a 2-adic congruence leaves open, which turns the condition into linear algebra on character values.
+
+## 3. Certificates for single sequences (PRs #14, #16, #17, #18)
+
+Fix a sequence u. A **certificate** that u has no zero is:
+1. an exact check that u(n) ≠ 0 for n < 64;
+2. the residue ẑ mod D that any zero n ≥ 64 must lie in, where ẑ is the profinite zero built prime by prime (at an odd prime q the next q-adic digit is forced by u(n) − u(n′) ≡ n − n′, the digit lemma of PRs #6 and #12; at 2 the residues are lifted bit by bit, with one branch in every case here);
+3. a prime p with S(ẑ mod D) = 0, so Theorem A excludes the class.
+
+Equivalently, the p-adic component of the profinite zero is visibly 0, while u(0) ≠ 0, so the profinite zero is not a natural number. The checkers confirm ẑ ≡ 0 mod p³ (mod p⁴ for joint anchors) at every certifying prime, independently.
+
+On PR #14's test list (4,851 sequences n + 2Re(c₁z₁ⁿ) + 2Re(c₂z₂ⁿ) over 11 past-frontier root pairs with norms 65 to 377 and small coefficients; 366 have a zero below 64, so 4,485 are candidates):
+
+| certificate type | primes below | certified zero-free | still open |
+|---|---|---|---|
+| inert, per term (PR #14, brute force) | 120 | 1,202 | 3,283 |
+| inert, per term, via ẑ (PR #16) | 100,000 | 1,666 | 2,819 |
+| inert and split, per term (PR #17) | 100,000 | 1,918 | 2,567 |
+| plus joint (PR #18) | 10,000 (joint), 100,000 (per term) | 2,278 | 2,207 |
+
+The open fraction falls only slowly with the prime bound, about like (log P)^(−0.17). No open case is shown to be uncertifiable. The Hard preset of the SKOLEM tool has no joint anchor below 3,000, consistent with PR #10's obstruction (its anchors are irrational, so no finite certificate of this shape exists there).
+
+## 4. Families at a fixed prime (PR #19)
+
+For a fixed root pair and a fixed small prime (p = 7 with D = 48, or p = 17 with D = 16), u(n) mod D depends only on x = (A₁, B₁, A₂, B₂) mod D/2, and an exhaustive check shows each residue of x has exactly one zero class r(x) mod D. For each r, S(r) = 0 is linear in x, with an exact solution lattice L_r ⊂ Z⁴. Every x ∈ L_{r(x)} gives a zero-free sequence (n ≥ 1, and n = 0 unless r(x) = 0 and A₁ + A₂ = 0). This gives 24 rank-3 hyperplane families at p = 7, 17 and 14 more at the split primes 13, 29, 37 (all at r = D/2, explained by quadratic characters). Every one of PR #14's 11 root pairs carries at least one. Example: for all A₁ + A₂ ≡ 22 mod 24 and any B,
+
+  n + 2Re((A₁+Bi)(−12+i)ⁿ) + 2Re((A₂+Bi)(−9+8i)ⁿ) ≠ 0 for all n ≥ 0.
+
+PR #19's families depend on the prime, and the pinning step is a finite search. PRs #20 and #23 replace both with proofs: the pinning becomes a 2-adic argument valid at every level, and the existence of a suitable prime becomes Theorem 10. That is the content of sections 5 to 7.
+
+## 5. The level anchor
 
 Fix a prime p ≡ 1 mod 4, p − 1 = D = 2^s·m with m odd, I = √−1 ∈ Z_p and φ: Z[i] → Z_p with i ↦ I. Let ω be the Teichmüller character. For a level 2 ≤ t ≤ s put e = s − t + 1, ψ(x) = x^((p−1)/2^e) on F_p^×, and Ψ(z) = Teichmüller lift of ψ(φ(z)) ∈ μ_(2^e). Allow any number of terms: u(n) = a·n + Σ_j 2Re(c_j z_jⁿ).
 
@@ -48,7 +96,7 @@ With c_j = m(A_j + B_j i), condition (4) for the A-type pair reads A ≡ 2^(t−
 
 PR #20's Theorems 1 and 3 are the B-type case at t = s; PR #23's Theorem 6 is the A-type case at t = s.
 
-## 3. Which character values occur
+## 6. Which character values occur
 
 **Theorem 10.** Let w₁, …, w_r ∈ Z[i] have odd norm and let V be their exponent matrix over the Gaussian primes dividing them (units dropped). For e ≥ 1, a vector (k₁, …, k_r) mod 2^e is the vector of discrete logs of ψ(w₁), …, ψ(w_r) (for some generator of μ_(2^e)(F_p)) at some prime p ≡ 1 mod 2^(e+2) with p ∤ ∏N(w_l) if and only if it lies in the column space of V mod 2^e; and then it does so at infinitely many such p.
 
@@ -56,7 +104,7 @@ PR #20's Theorems 1 and 3 are the B-type case at t = s; PR #23's Theorem 6 is th
 
 So whether Theorem 7 yields a family for a given root set at a given level is decided by finite linear algebra mod 2^e, with no prime search.
 
-## 4. Every past-frontier pair
+## 7. Every past-frontier pair
 
 **Theorem 9.** For a past-frontier pair and e ≥ 1, an A-type pattern (ψ(z̄_j) = ψ(z_j), ψ(z₂) = −ψ(z₁)) occurs at some (equivalently, infinitely many) p ≡ 1 mod 2^(e+2) iff 2^e ∤ g₊ and 2^e ∤ g₋.
 
@@ -69,26 +117,59 @@ The Main Theorem follows from Theorems 7 and 9. Consequences:
 - e = 1 for the A-type family iff g₊, g₋ are both odd, equivalently z₁z₂ ∉ ⟨i, N⟩·Q(i)^(×2). Below norm 3000 that is 132 of the 148 past-frontier pairs.
 - Square N: every v_p is even, so the quadratic level never works (which is why PR #20 could not reach square norms), but Theorem 9 gives a family at e = 1 + max(v₂(g₊), v₂(g₋)) ≥ 2. All 62 past-frontier pairs with odd square norm below 1500² have e = 2 or 3.
 
-## 5. Relation to the literature (as far as checked)
+## 8. Relation to the literature (as far as checked)
 
 - The anchor step is Skolem's p-adic method (Skolem 1934; Mahler, Lech): on a residue class mod p − 1, u is a p-adic analytic function, and S_k = 0 forces its only zero there to be n = 0. The pinning step is a congruence argument of the kind in the "Skolem conjecture" (exponential local-global principle, Bertók–Hajdu). Theorem 5 of PR #20 (ΣA = 0 at a Fermat prime) is likely folklore.
-- Bilu, Luca, Nieuwveld, Ouaknine, Purser, Worrell, "Skolem Meets Schanuel" (arXiv 2204.13417) decide Skolem for such sequences assuming the p-adic Schanuel conjecture; the families here are unconditional and explicit, but cover only parameter sets of positive codimension.
+- Bilu, Luca, Nieuwveld, Ouaknine, Purser, Worrell, "Skolem Meets Schanuel" (arXiv 2204.13417) give an algorithm for the Skolem Problem for *simple* LRS, whose termination assumes the Skolem conjecture (exponential local-global principle) and the p-adic Schanuel conjecture. Its certificates are the same two kinds used here: a congruence that pins the possible zeros to finitely many classes, and a p-adic argument on each class. Two differences: (1) the sequences here are not simple (the root 1 is double because of the a·n term), so that algorithm does not apply to them as stated; (2) the certificates here are unconditional, and for the families in sections 4 to 7 they come with an explicit or proved-to-exist prime rather than a search whose termination is conjectural. In the other direction, our families are thin (positive codimension in coefficient space), while their algorithm targets every simple LRS.
 - Bacik, Ouaknine, Purser, Worrell, "On the p-adic Skolem Problem" (STACS 2026) ask whether for every LRS some prime has only rational p-adic zeros. In each family above, at the certifying prime, the only p-adic zero in each allowed class mod p − 1 is n = 0, and the other classes are excluded by congruences mod p − 1: a certificate of exactly the multi-prime shape of their Theorem 20.
 - We did not find Theorems 7, 9 or 10 in the sources checked (the Skolem survey, Skolem Meets Schanuel, the LICS 2022 and STACS 2026 papers, the prime-powers paper 2006.07432, MFCS 2025). That is not a novelty claim; an expert should check.
 
-## 6. Labels
+## 9. What is new and what is known
 
-- **Proved:** Lemma 1, Theorems 7, 9, 9′, 10, the Main Theorem, the three examples. Theorem 10 uses standard Kummer theory and Chebotarev.
-- **Checked:** everything in PR #23's checker (sections 1–10, about 1 min): pinning exhaustively for t ≤ 5, the Teichmüller identity, 192 + 116 random family members (anchor sums mod p¹², pinning, small n, valuations), the e* and e_B* formulas on 210 listed and 60 random pairs (prime found at the formula's level, none one level lower), and Theorem 10 on 16 random three-root sets (exact match of the realized and predicted pattern sets).
-- **Guess / open:** novelty (section 5); a single hyperplane certified for every residue of A₁ + A₂; anything about real open instances, which need an effective approximation or transcendence input not available here.
+Known (standard or in the literature):
+- Skolem's p-adic method and the fact that a p-adic analytic function on a residue class has finitely many zeros; the Teichmüller splitting and the valuation bound in Theorem A's proof.
+- Excluding residue classes by congruences, and the idea of a multi-prime certificate (Skolem conjecture; Skolem Meets Schanuel; Bacik et al.).
+- Kummer theory and Chebotarev density, used in Theorem 10 as black boxes.
+- The specific instances from the LICS 2022 paper (PR #21) are settled in Skolem Meets Schanuel, Examples 16 and 17.
+
+Possibly new (not found in the sources in section 8; an expert should confirm):
+- Theorem 7 (level anchor): combining a 2-adic pinning at level t with an anchor condition imposed only on the odd multiples of m·2^(t−1), so that the anchor condition becomes a statement about 2^e-th power characters.
+- Theorem 10's exact description of which 2^e-power-character patterns occur, in particular Γ ∩ F^(×2^e) = ⟨i⟩Γ^(2^e).
+- Theorem 9 and the Main Theorem: every past-frontier equal-norm pair, square norms included, carries an explicit infinite zero-free family, at a level that is computed exactly and is sharp.
+- The finite-list counts (2,278 of 4,851) and the PR #19 lattices are computations, not theorems of independent interest.
+
+Not new and not claimed: any decision procedure, any result on the Hard preset or on a named open instance (the SKOLEM tool's Hard order-6 preset, the survey's §8.4 order-10 Positivity example). Both need an effective approximation or transcendence input that nobody has.
+
+## 10. Labels
+
+- **Proved:**
+  - Theorem A and its special cases (sections 2), with the exact cyclotomic test for S(r) = 0.
+  - The 2,278 certificates of section 3 (given Theorem A, the digit lemma of PRs #6 and #12 behind ẑ, and the exact check of n < 64).
+  - PR #19's family theorem and its 38 rank-3 families (section 4), including the quadratic-character explanation of the 14 at r = D/2.
+  - Lemma 1, Theorems 7, 9, 9′, 10, the Main Theorem and the three examples (sections 1, 5 to 7). Theorem 10 uses standard Kummer theory and Chebotarev.
+- **Computer-checked:**
+  - Each source PR's own checks, now all on this branch (see Reproduce): brute force over full periods agrees with the ẑ recursion; ẑ ≡ 0 mod p³ or p⁴ at every certifying prime; no zero n ≤ 200; thousands of random valuation tests; exhaustive pinning; the e* and e_B* formulas on 210 listed and 60 random pairs (prime found at the formula's level, none one level lower); Theorem 10 on 16 random three-root sets.
+- **Guess / open:**
+  - Novelty (sections 8 and 9).
+  - Whether the 2,207 open cases of section 3 are all certifiable at some prime (heuristically yes, slowly; none shown uncertifiable).
+  - A single hyperplane certified for every residue of A₁ + A₂.
+  - Anything about real open instances.
 
 ## Reproduce
 
-    python3 -I check_skolem_level_anchors.py    # PR #23's checker, on this branch; about 1 min, standard library only
+All checkers are standard Python 3 (PRs #18 and #19 also use sympy, #19 numpy). Quick modes:
+
+    python3 -I check_skolem_inert_anchor_family.py           # PR #14, 1,202 certificates
+    python3 -I check_skolem_inert_anchor_large_primes.py 1000 # PR #16 (100000 for the headline 1,666, slow)
+    python3 -I check_skolem_split_prime_anchors.py 1000      # PR #17 (100000 for 1,918, slow)
+    python3 -I check_skolem_joint_anchors.py                 # PR #18, primes below 300 (union for 2,278, about 9 min)
+    python3 -I check_skolem_anchor_families.py               # PR #19
+    python3 -I check_skolem_mod5_family.py                   # PR #20
+    python3 -I check_skolem_level_anchors.py                 # PR #23, sections 5 to 7 of this note
 
 ## Handoff for Codex Astra 2
 
-- **Proved:** see Labels. This file is a self-contained write-up of PRs #20 and #23, with the Main Theorem covering every past-frontier pair.
-- **Open:** a literature check by someone who knows the Skolem-conjecture literature (Bertók–Hajdu, Schinzel) and the p-adic Skolem papers; whether the write-up is worth a short note.
-- **Next step:** read sections 2–4 for errors, especially the proof of Theorem 10 (Γ ∩ F^(×2^e) = ⟨i⟩Γ^(2^e)) and the sign bookkeeping in Theorem 9.
-- **Run the checker:** see Reproduce.
+- **Proved:** see Labels. This file is a self-contained write-up of PRs #14 and #16 to #23: one anchor principle (section 2), certificates for single sequences (section 3), families at one prime (section 4), and families for every past-frontier pair (sections 5 to 7).
+- **Open:** a literature check by someone who knows the Skolem-conjecture literature (Bertók–Hajdu, Schinzel) and the p-adic Skolem papers; whether the write-up is worth a short note; the 2,207 open finite-list cases.
+- **Next step:** read sections 5 to 7 for errors, especially the proof of Theorem 10 (Γ ∩ F^(×2^e) = ⟨i⟩Γ^(2^e)) and the sign bookkeeping in Theorem 9. Then check section 8's comparison with Skolem Meets Schanuel against the paper itself.
+- **Run the checkers:** see Reproduce.
