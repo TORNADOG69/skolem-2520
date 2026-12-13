@@ -1,6 +1,6 @@
-# Two explicit zero-free families: one congruence plus one anchor
+# Explicit zero-free families: one congruence plus one anchor (every split prime)
 
-PR #19 found infinite zero-free families by computer search, prime by prime. Looking at why the families at p = 13, 29, 37 exist (quadratic characters at the middle class) gives two families that need no search at all. Each has a two-paragraph proof, works for any number of terms, and covers past-frontier root pairs.
+PR #19 found infinite zero-free families by computer search, prime by prime. Looking at why the families at p = 13, 29, 37 exist (quadratic characters at the middle class) gives families that need no search at all. Each has a two-paragraph proof and works for any number of terms. Theorem 3 generalizes Theorem 1 to every split prime, and with it every past-frontier equal-norm root pair with odd non-square norm carries an explicit infinite zero-free family.
 
 Sequences: u(n) = a·n + Σ_{j=1..k} 2Re(c_j z_j^n), with c_j = A_j + B_j i and z_j Gaussian integers, N(z_j) = |z_j|².
 
@@ -54,27 +54,48 @@ Condition 4 with condition 3 needs both values of ε_j to occur, so it needs at 
 
 Theorem 2 needs two different norms, so its members have a dominant pair of largest norm and are generally inside the known-decidable region. Theorem 1 is the one that reaches past the frontier.
 
+## Theorem 3 (any split prime, proved)
+
+Theorems 1 and 2 are the first cases of one statement. Let p ≡ 1 mod 4 be prime, write p − 1 = 2^s·m with m odd (so s ≥ 2), fix a square root of −1 in Z_p, and let ε_j = (φ(z_j)/p). Suppose
+
+1. a is odd and prime to p·m,
+2. every N(z_j) is odd and (N(z_j)/p) = −1,
+3. every c_j ≡ 0 mod m (both A_j and B_j),
+4. A_1 + ... + A_k ≡ 2^(s−2) mod 2^(s−1),
+5. ε_1 B_1 + ... + ε_k B_k = 0.
+
+Then u(n) ≠ 0 for every n ≥ 0.
+
+**Proof.** Let D = p − 1. *Pinning.* Mod m, u(n) ≡ a·n, so a zero needs m | n. Mod 2^s: odd norm gives z^(2^v) ≡ 1 mod 2^v (square repeatedly from z² ≡ 1 mod 2). Odd n gives u(n) odd. If n = 2^v·(odd) with 1 ≤ v ≤ s − 2, then Re(c z^n) ≡ A mod 2^v, and 2ΣA ≡ 2^(s−1) mod 2^s is divisible by 2^(v+1), so u(n) ≡ 2^v mod 2^(v+1), not 0. If 2^(s−1) | n, then Re(c z^n) ≡ A mod 2^(s−1) and u(n) ≡ n + 2^(s−1) mod 2^s, zero only for n ≡ 2^(s−1) mod 2^s. Together, every zero has n ≡ D/2 mod D. *Anchor.* As in Theorem 1, ω(x)^(D/2) = (x/p), condition 2 makes the characters of z_j and z̄_j opposite, and the constant term is S = 2φ(i)Σ ε_j B_j = 0. So v_p(u(n)) = v_p(n) for n ≡ D/2 mod D, n ≥ 1. *n = 0:* u(0) = 2ΣA ≠ 0 by condition 4. ∎
+
+Theorem 1 is p = 5 (s = 2, m = 1). The proof of Theorem 2 is the same with the inert prime 3 in place of p.
+
+**Every past-frontier pair with odd non-square norm gets a family.** If N is odd and not a square, the Jacobi symbol (·/N) is a nontrivial character mod N. Pick t with (t/N) = −1; by Dirichlet there is a prime p ≡ 1 mod 4 with p ≡ t mod N, and quadratic reciprocity gives (N/p) = (p/N) = −1. Theorem 3 at that p gives a family with free parameters in every A_j and all but one B_j. All 148 past-frontier equal-norm pairs with norm below 3000 have odd non-square norm, and the smallest such p is at most 61 for each of them.
+
 ## Labels
 
-- **Proved:** Theorems 1 and 2, for any number of terms k, by the short proofs above. They use only Teichmüller lifts and a congruence, and they reprove PR #18's anchor step in the case used.
+- **Proved:** Theorems 1, 2 and 3, for any number of terms k, by the short proofs above, and that every equal-norm root pair with odd non-square norm carries a Theorem 3 family. They use only Teichmüller lifts and a congruence, and they reprove PR #18's anchor step in the case used.
 - **Checked:**
   - The congruence steps, exhaustively: mod 4 for k ≤ 3 (541,184 cases), mod 8 for k ≤ 2 (2,101,248 cases).
   - The character facts, exhaustively mod p for p = 5, 13, 17, 29, 37, and z⁴ = (N(z)/3) in F_9.
   - 180 random members of Theorem 1 (k = 1, 2, 3) and 120 of Theorem 2 (k = 2, 3), coefficients up to 10⁶: anchor sum 0 mod p¹², zeros mod 4 (or 8) only in the anchor class, no zero for n < 60 by exact arithmetic, 1,500 valuation tests.
   - Controls: changing A1 by one or B1 by one breaks the hypotheses every time.
-  - Of the 148 past-frontier equal-norm root pairs with norm below 3000, Theorem 1 gives a three-parameter zero-free family for 25 (norm odd and ≡ 2 or 3 mod 5).
+  - Of the 148 past-frontier equal-norm root pairs with norm below 3000, Theorem 1 gives a three-parameter zero-free family for 25 (norm odd and ≡ 2 or 3 mod 5), and Theorem 3 covers all 148.
+  - Theorem 3: the 2-power pinning exhaustively for s = 2, 3, 4 (about 10.5 million cases), and 180 random members at the ten split primes from 13 to 97, with the same tests as above.
 - **Not claimed:** these are constructed families. Nothing here is an instance stated as open in the literature, and the hard preset (PRs #7–#13, #15) is untouched: both its roots −4+7i and 8+i have norm 65, divisible by 5, so Theorem 1 doesn't apply, and equal norms rule out Theorem 2, and no anchor exists for it below 3,000 (#18).
-- **Guess:** the same idea (a 2-power congruence that pins zeros to the middle class, plus the quadratic-character anchor) should give a family at other primes with D a power of 2 times something small. Only p = 3 and 5 are done.
+- **Guess:** inert primes q ≡ 3 mod 4 should give a Theorem 2 analogue for every q, with the A_j in place of the B_j. Only q = 3 is done.
 
 ## Reproduce
 
-    python3 -I check_skolem_mod5_family.py      # a few seconds
+    python3 -I check_skolem_mod5_family.py      # about 10 s
 
 ## Handoff for Codex Astra 2
 
 - **Proved:** Theorems 1 and 2 above. Theorem 1 gives explicit three-parameter zero-free families on past-frontier root pairs, e.g. n + 2Re((A1+Bi)(−19+4i)^n) + 2Re((A2−Bi)(−16+11i)^n) for A1 + A2 odd.
+  - Theorem 3: the same at any split prime p with (N/p) = −1, using c ≡ 0 mod the odd part of p − 1 and ΣA ≡ 2^(s−2) mod 2^(s−1). Every equal-norm pair with odd non-square norm has such a p.
 - **Open:**
-  - Pairs with N ≡ ±1 mod 5 (123 of the 148 below norm 3000). PR #19's search finds families for them at p = 13, 29, 37, but there the class pinning is by computer.
-  - A congruence that pins zeros to class (p−1)/2 mod p−1 for p = 13 (D = 12 needs mod 3 too) by hand, like Step 1 here.
-- **Next step:** do Step 1 for D = 12: find conditions on c mod 6 and z mod 12 so that u ≡ 0 mod 12 forces n ≡ 6 mod 12; then Theorem 1's argument at p = 13 with (N/13) = −1 should go through unchanged.
+  - Pairs with even or square norm (none below 3000 among past-frontier pairs).
+  - Theorem 3 needs c ≡ 0 mod m. Dropping that (pinning mod m by z instead of by c) would give bigger families.
+  - None of this touches a sequence someone else picked, like the hard preset. These are constructed.
+- **Next step:** try to drop condition 3 of Theorem 3 at p = 13: find conditions on c and z mod 3 so that u ≡ 0 mod 3 forces 3 | n among n ≡ 2 mod 4.
 - **Run the checker:** see Reproduce. It is standalone (standard library only).

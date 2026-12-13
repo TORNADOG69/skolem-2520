@@ -235,4 +235,66 @@ pairs=[(R[i],R[j]) for N in range(2,3000) for R in [reps(N)] for i in range(len(
 odd=[pq for pq in pairs if norm(pq[0])%2]
 cov=[pq for pq in pairs if norm(pq[0])%2 and norm(pq[0])%5 in (2,3)]
 print(f"6. past-frontier equal-norm pairs with norm < 3000: {len(pairs)}; Theorem 1 gives a three-parameter zero-free family for {len(cov)} of them (norm odd and = 2 or 3 mod 5), e.g. {cov[0]} with norm {norm(cov[0][0])}. ok")
+# ---------- 7. Theorem 3 (general split p = 1 mod 4, p - 1 = 2^s m, m odd).
+# Lemma: odd norm => z^(2^k) = 1 mod 2^k.
+for k in range(1,6):
+    M=2**k
+    for a_,b_ in itertools.product(range(M),repeat=2):
+        if (a_*a_+b_*b_)%2: assert gpow((a_,b_),2**k,M)==(1,0)
+# 2-power pinning: a odd, sum A = 2^(s-2) mod 2^(s-1) => zeros mod 2^s only at n = 2^(s-1) mod 2^s. Exhaustive k = 1, 2 for s = 2, 3, 4.
+cnt=0
+for s_ in (2,3,4):
+    M=2**s_; Zs=[(x,y) for x in range(M) for y in range(M) if (x*x+y*y)%2]
+    Cs=list(itertools.product(range(M//2),repeat=2))
+    for k in (1,2):
+        zl=Zs if k==1 or s_<4 else random.Random(s_).sample(Zs,24)
+        for zs in itertools.product(zl,repeat=k):
+            pw=[[gpow(z,n,M) for n in range(M)] for z in zs]
+            for cs in itertools.product(Cs,repeat=k):
+                if sum(c[0] for c in cs)%(M//2)!=2**(s_-2)%(M//2): continue
+                for n in range(M):
+                    base=sum(2*((c[0]*w[n][0]-c[1]*w[n][1])) for c,w in zip(cs,pw))
+                    for a in (1,3):
+                        if (a*n+base)%M==0: assert n%M==M//2
+                        cnt+=1
+print(f"7a. z^(2^k) = 1 mod 2^k for odd norm (k <= 5), and 2-power pinning mod 2^s for s = 2, 3, 4 ({cnt} cases; s = 4, k = 2 on a sample of z). ok")
+def thm3_member(p,k,R):
+    D=p-1; s_=(D&-D).bit_length()-1; m=D>>s_
+    I=[y for y in range(p) if y*y%p==p-1][0]
+    zs=[]
+    while len(zs)<k:
+        z=(random.randint(-R,R),random.randint(-R,R)); N=norm(z)
+        if N>1 and N%2 and leg(N,p)==-1: zs.append(z)
+    e=[leg(z[0]+z[1]*I,p) for z in zs]
+    while True:
+        A=[m*random.randint(-10**5,10**5) for _ in range(k)]
+        A[0]+=m*((2**(s_-2)-sum(A))*pow(m,-1,2**(s_-1)) % 2**(s_-1))
+        if sum(A)%2**(s_-1)==2**(s_-2)%2**(s_-1): break
+    B=[m*random.randint(-10**5,10**5) for _ in range(k)]
+    B[-1]=-e[-1]*sum(e[j]*B[j] for j in range(k-1))
+    a=random.choice([x for x in range(-199,200) if x%2 and gcd(x,p*m)==1])
+    return [((A[j],B[j]),zs[j]) for j in range(k)],a,I,D
+random.seed(3); tests=vals=0
+for p in (13,17,29,37,41,53,61,73,89,97):
+    for k in (1,2,3):
+        for _ in range(6):
+            t,a,I,D=thm3_member(p,k,30); r=D//2
+            assert S_anchor(t,p,D,r,I)==(0,0)
+            for n in range(2*D):
+                if u_mod(n,t,a,D)==0: assert n%D==r
+            for n in range(40): assert exact_u(n,t,a)!=0
+            for _ in range(3):
+                sv=random.randrange(0,3); mm=p**(sv+1); x=(p**sv*random.randrange(1,p))%mm
+                n=r+D*(((x-r)*pow(D,-1,mm))%mm)+D*mm*random.randrange(1,10**6)
+                assert v_p(u_mod(n,t,a,p**5),p,5)==v_p(n,p,5)==sv; vals+=1
+            tests+=1
+print(f"7b. Theorem 3 at p = 13, 17, 29, 37, 41, 53, 61, 73, 89, 97: {tests} random members (k = 1, 2, 3): anchor sum 0 mod p^12, zeros mod D only in class D/2, no zero for n < 40, {vals} valuation tests. ok")
+oddns=[pq for pq in pairs if norm(pq[0])%2 and int(norm(pq[0])**.5)**2!=norm(pq[0])]
+def first_p(N):
+    p=5
+    while True:
+        if p%4==1 and all(p%q for q in range(2,int(p**.5)+1)) and leg(N,p)==-1: return p
+        p+=4
+ps=[first_p(norm(pq[0])) for pq in oddns]
+print(f"7c. {len(oddns)} of the {len(pairs)} past-frontier pairs below norm 3000 have odd non-square norm; each gets a Theorem 3 family, at the smallest split prime with (N/p) = -1 (largest needed: {max(ps)}). ok")
 print(f"All checks passed. ({time.time()-T0:.0f} s)")
