@@ -270,4 +270,10 @@ for t,p in random.sample(split_cert,min(150,len(split_cert))):
         while val%p==0 and v<6: val//=p; v+=1
         assert v==s; tests+=1
 print(f"6. v_p(u(n)) = v_p(n) in {tests} random split-anchor tests. ok")
+# 7. Independent brute force at larger split primes: the zero class mod p-1 from a full period equals zhat and is an anchor class.
+for p,t,want in [(1601,[((0,1),(-17,4)),((3,-3),(-16,7))],950),(6529,[((3,0),(-18,1)),((3,3),(-17,6))],5508),(7057,[((3,-3),(-16,3)),((-6,0),(-12,11))],4410)]:
+    Z,L=zero_classes(t,1,closure(p-1),64); cls=sorted({x%(p-1) for x in Z})
+    Pf=Prof(t); r2=next(iter(Pf.twoset(48)))
+    assert cls==[want]==[Pf.zhat_mod(p-1,(r2,r2))] and is_anchor(t,p,want)
+print("7. split primes 1601, 6529, 7057: brute force over full periods gives the same single class as zhat, an anchor class. ok")
 print(f"All checks passed. ({time.time()-T0:.0f} s)")

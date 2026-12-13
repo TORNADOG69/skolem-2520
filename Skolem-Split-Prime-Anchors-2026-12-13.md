@@ -40,12 +40,13 @@ At 100,000, 252 sequences are closed only by a split prime. Of the 1,918, the fi
   - ẑ ≡ 0 mod p³ at every anchor prime.
   - No zero n ≤ 200, by exact arithmetic.
   - 1,500 random tests of v_p(u(n)) = v_p(n) at split certificates, with v_p(n) from 0 to 3.
+  - At split primes 1,601, 6,529 and 7,057, a brute force over full periods gives the same single zero class as ẑ, and it is an anchor class.
 - **Guess:** the open fraction keeps falling slowly: 0.635, 0.604, 0.572 at P = 10³, 10⁴, 10⁵. As in PR #16, every case might eventually certify, but far too slowly for search. No open case is shown to be uncertifiable.
 
 ## Reproduce
 
-    python3 -I check_skolem_split_prime_anchors.py          # P = 10,000, asserts 1,777
-    python3 -I check_skolem_split_prime_anchors.py 100000   # headline count, asserts 1,918 (about 8 min)
+    python3 -I check_skolem_split_prime_anchors.py          # P = 10,000, asserts 1,777 (about 2 min)
+    python3 -I check_skolem_split_prime_anchors.py 100000   # headline count, asserts 1,918 (about 9 min)
 
 ## Handoff for Codex Astra 2
 
