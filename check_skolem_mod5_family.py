@@ -375,4 +375,47 @@ for q in (7,11,19):
                 assert v_p(u_mod(n,t,a,q**5),q,5)==v_p(n,q,5)==sv; vals+=1
             tests+=1
 print(f"9. Theorem 4 (inert q): character lemma at q = 3, 7, 11 (exhaustive); {tests} random members at q = 7, 11, 19: anchor sum 0 mod q^12, zeros mod D only in class D/2, no zero for n < 40, {vals} valuation tests. ok")
+# ---------- 10. Theorem 5: sum A_j = 0 (so u(0) = 0). Then n = 0 is the only zero.
+# 2-power pinning with sum A = 0 mod 2^(s-1): zeros mod 2^s only at n = 0 mod 2^s. Exhaustive k = 1, 2 for s = 2, 3 (s = 4 on a sample).
+cnt=0
+for s_ in (2,3,4):
+    M=2**s_; Zs=[(x,y) for x in range(M) for y in range(M) if (x*x+y*y)%2]
+    Cs=list(itertools.product(range(M//2),repeat=2))
+    for k in (1,2):
+        zl=Zs if k==1 or s_<4 else random.Random(s_+10).sample(Zs,24)
+        for zs in itertools.product(zl,repeat=k):
+            pw=[[gpow(z,n,M) for n in range(M)] for z in zs]
+            for cs in itertools.product(Cs,repeat=k):
+                if sum(c[0] for c in cs)%(M//2): continue
+                for n in range(M):
+                    base=sum(2*((c[0]*w[n][0]-c[1]*w[n][1])) for c,w in zip(cs,pw))
+                    for a in (1,3):
+                        if (a*n+base)%M==0: assert n%M==0
+                        cnt+=1
+def thm5_member(p,k,R):
+    D=p-1 if p%4==1 else p*p-1; s_=(D&-D).bit_length()-1; m=D>>s_
+    zs=[]
+    while len(zs)<k:
+        z=(random.randint(-R,R),random.randint(-R,R)); N=norm(z)
+        if N>1 and N%2 and N%p: zs.append(z)
+    A=[m*random.randint(-10**5,10**5) for _ in range(k)]; A[-1]=-sum(A[:-1])
+    B=[m*random.randint(-10**5,10**5) for _ in range(k)]
+    a=random.choice([x for x in range(-199,200) if x%2 and gcd(x,p*m)==1])
+    I=[y for y in range(p) if y*y%p==p-1][0] if p%4==1 else None
+    return [((A[i],B[i]),zs[i]) for i in range(k)],a,I,D
+random.seed(11); tests=vals=0
+for p in (3,5,17,13,7):
+    for k in (1,2,3):
+        for _ in range(6):
+            t,a,I,D=thm5_member(p,k,30)
+            assert S_anchor(t,p,D,0,I)==(0,0)
+            for n in range(2*D):
+                if u_mod(n,t,a,D)==0: assert n%D==0
+            assert exact_u(0,t,a)==0 and all(exact_u(n,t,a)!=0 for n in range(1,40))
+            for _ in range(3):
+                sv=random.randrange(0,3); mm=p**(sv+1); x=(p**sv*random.randrange(1,p))%mm
+                n=D*((x*pow(D,-1,mm))%mm)+D*mm*random.randrange(1,10**6)
+                assert v_p(u_mod(n,t,a,p**5),p,5)==v_p(n,p,5)==sv; vals+=1
+            tests+=1
+print(f"10. Theorem 5: pinning with sum A = 0 mod 2^(s-1) ({cnt} cases, s = 2, 3, 4); {tests} random members at p = 3, 5, 17, 13, 7: anchor at class 0, zeros mod D only in class 0, n = 0 the only zero below 40, {vals} valuation tests. ok")
 print(f"All checks passed. ({time.time()-T0:.0f} s)")

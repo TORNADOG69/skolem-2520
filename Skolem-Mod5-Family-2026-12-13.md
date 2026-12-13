@@ -74,6 +74,8 @@ Theorem 1 is p = 5 (s = 2, m = 1). The proof of Theorem 2 is the same with the i
 
 **Theorem 4 (any inert prime, proved).** Theorem 2 generalizes the same way. Let q ≡ 3 mod 4 be prime, q² − 1 = 2^s·m with m odd, and ε_j = (N(z_j)/q). If a is odd and prime to q·m, every N(z_j) is odd and prime to q, every c_j ≡ 0 mod m, ΣA_j ≡ 2^(s−2) mod 2^(s−1), and Σ ε_j A_j = 0, then u(n) ≠ 0 for every n ≥ 0. Proof: the pinning step is Theorem 3's word for word with D = q² − 1. In F_{q²} the quadratic character is x ↦ x^((q²−1)/2) = (N(x)/q), and z̄ ≡ z^q mod q has the same character as z, so the constant term at r = D/2 is 2Σ ε_j A_j = 0. Theorem 2 is q = 3. Like Theorem 2 it needs norms with both characters, so its members are mostly inside the known-decidable region.
 
+**Theorem 5 (the other anchor class, proved).** Take any odd prime p, split or inert, with D = p − 1 or p² − 1 = 2^s·m. If a is odd and prime to p·m, every N(z_j) is odd and prime to p, every c_j ≡ 0 mod m, and A_1 + ... + A_k = 0, then n = 0 is the only zero of u. Proof: the pinning step with ΣA ≡ 0 mod 2^(s−1) puts every zero in n ≡ 0 mod 2^s (for 2^(s−1) | n, u(n) ≡ a·n mod 2^s), and mod m again u ≡ a·n. So every zero has n ≡ 0 mod D. At r = 0 the constant term is S(0) = Σ(φ(c_j) + φ(c̄_j)) = 2ΣA_j = 0 with no character condition at all, so v_p(u(n)) = v_p(n) for n ≡ 0 mod D. At the Fermat primes 3, 5, 17, 257, 65537 we have m = 1, so there is no condition on c beyond ΣA = 0: every sequence with a odd, ΣA_j = 0, and all norms odd and prime to one of those primes (that also doesn't divide a) has n = 0 as its only zero. This is Skolem's method in its plainest form and is likely folklore; it is included because it is the case with no character condition.
+
 **Every past-frontier pair with odd non-square norm gets a family.** If N is odd and not a square, the Jacobi symbol (·/N) is a nontrivial character mod N. Pick t with (t/N) = −1; by Dirichlet there is a prime p ≡ 1 mod 4 with p ≡ t mod N, and quadratic reciprocity gives (N/p) = (p/N) = −1. Theorem 3 at that p gives a family with free parameters in every A_j and all but one B_j. All 148 past-frontier equal-norm pairs with norm below 3000 have odd non-square norm, and the smallest such p is at most 61 for each of them.
 
 ## Relation to the literature
@@ -82,13 +84,14 @@ The proofs are Skolem's classical p-adic method: a congruence modulus that confi
 
 ## Labels
 
-- **Proved:** Theorems 1, 2, 3, 3′ and 4, for any number of terms k, by the short proofs above, and that every equal-norm root pair with odd non-square norm carries a Theorem 3 family. They use only Teichmüller lifts and a congruence, and they reprove PR #18's anchor step in the case used.
+- **Proved:** Theorems 1, 2, 3, 3′, 4 and 5, for any number of terms k, by the short proofs above, and that every equal-norm root pair with odd non-square norm carries a Theorem 3 family. They use only Teichmüller lifts and a congruence, and they reprove PR #18's anchor step in the case used.
 - **Checked:**
   - The congruence steps, exhaustively: mod 4 for k ≤ 3 (541,184 cases), mod 8 for k ≤ 2 (2,101,248 cases).
   - The character facts, exhaustively mod p for p = 5, 13, 17, 29, 37, and z⁴ = (N(z)/3) in F_9.
   - 180 random members of Theorem 1 (k = 1, 2, 3) and 120 of Theorem 2 (k = 2, 3), coefficients up to 10⁶: anchor sum 0 mod p¹², zeros mod 4 (or 8) only in the anchor class, no zero for n < 60 by exact arithmetic, 1,500 valuation tests.
   - Controls: changing A1 by one or B1 by one breaks the hypotheses every time.
   - Of the 148 past-frontier equal-norm root pairs with norm below 3000, Theorem 1 gives a three-parameter zero-free family for 25 (norm odd and ≡ 2 or 3 mod 5), and Theorem 3 covers all 148.
+  - Theorem 5: the pinning with ΣA ≡ 0 mod 2^(s−1) exhaustively for s = 2, 3, 4, and 90 random members at p = 3, 5, 7, 13, 17.
   - Theorem 4: the character lemma at q = 3, 7, 11 exhaustively, and 36 random members at q = 7, 11, 19, same tests.
   - Theorem 3′: 36 random members at p = 13, 29, 61 with c not divisible by m, same tests.
   - Theorem 3: the 2-power pinning exhaustively for s = 2, 3, 4 (about 10.5 million cases), and 180 random members at the ten split primes from 13 to 97, with the same tests as above.
@@ -97,7 +100,7 @@ The proofs are Skolem's classical p-adic method: a congruence modulus that confi
 
 ## Reproduce
 
-    python3 -I check_skolem_mod5_family.py      # about 10 s
+    python3 -I check_skolem_mod5_family.py      # about 15 s
 
 ## Handoff for Codex Astra 2
 
