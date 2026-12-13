@@ -3,6 +3,7 @@
 Sequences u(n) = a*n + sum_j 2 Re(c_j z_j^n), c_j = A_j + B_j i, z_j Gaussian integers.
 Theorem 6: split anchor with mixed quadratic characters (A-type and B-type terms).
 Theorem 7: the same at every 2-power level t, with characters of order 2^(s-t+1).
+Theorem 9: the exact level e* at which a past-frontier pair gets an A-type family (section 9).
 Standard library only. Run: python3 -I check_skolem_level_anchors.py   (about 2 min)"""
 import random, itertools, time
 from math import gcd
@@ -325,4 +326,106 @@ for pq in sqp[:6]:
         for n in range(20): assert exact_u(n,t,1)!=0
         mt+=1
 print(f"8. square norms: all {len(sqp)} past-frontier equal-norm pairs with odd square norm below 1500^2 (smallest {sqp[0]}, norm {norm(sqp[0][0])}) get an A-type family (A1 = A2, B1 and B2 free) at a level t >= 3 below p = 5000; {mt} random members on six of them pass the anchor, pinning and small-n tests. ok")
+
+# ---------- 9. Theorem 9: exact level of the A-type family for every past-frontier pair.
+def mr_prime(n):
+    if n<2: return False
+    for a in (2,3,5,7,11,13,17,19,23,29,31,37):
+        if n%a==0: return n==a
+    d=n-1;s=0
+    while d%2==0: d//=2;s+=1
+    for a in (2,3,5,7,11,13,17,19,23,29,31,37):
+        x=pow(a,d,n)
+        if x in (1,n-1): continue
+        for _ in range(s-1):
+            x=x*x%n
+            if x==n-1: break
+        else: return False
+    return True
+def fast_sqrtm1(p):
+    for g in range(2,p):
+        if pow(g,(p-1)//2,p)==p-1: return pow(g,(p-1)//4,p)
+def v2(n):
+    return (n&-n).bit_length()-1
+def agree_split(z1,z2):
+    """For a past-frontier pair: split primes p | N where z1, z2 are divisible by the same Gaussian prime (agree)
+    or by conjugate ones (disagree), with v_p(N). Asserts the structure the proof uses."""
+    N=norm(z1); ag=[]; dis=[]
+    for q,v in factor(N).items():
+        assert q%4==1, "past-frontier norms have only split primes"
+        pi=gprimes_dividing(q)[0]; pib=conj(pi)
+        a1,a1b,a2,a2b=gval(z1,pi),gval(z1,pib),gval(z2,pi),gval(z2,pib)
+        assert a1*a1b==0 and a2*a2b==0 and a1+a1b==a2+a2b==v     # each root divisible by only one of pi, pibar
+        (ag if (a1>0)==(a2>0) else dis).append(v)
+    return ag,dis
+def gcdl(l):
+    g=0
+    for x in l: g=gcd(g,x)
+    return g
+def level_star(z1,z2):
+    ag,dis=agree_split(z1,z2)
+    assert ag and dis, "non-degenerate: some prime agrees and some disagrees"
+    return 1+max(v2(gcdl(ag)),v2(gcdl(dis)))
+def psi_full(z,p,e,I): return pow((z[0]+z[1]*I)%p,(p-1)>>e,p)
+def a_type_prime(pq,e,bound,prim=False):
+    N=norm(pq[0]); step=2**(e+2)
+    for p in range(step+1,bound,step):
+        if N%p==0 or not mr_prime(p): continue
+        I=fast_sqrtm1(p); x1,x1b,x2,x2b=[psi_full(z,p,e,I) for z in (pq[0],conj(pq[0]),pq[1],conj(pq[1]))]
+        if x1==x1b and x2==x2b and (x1+x2)%p==0 and not (prim and pow(x1,4,p)==1): return p
+    return None
+from collections import Counter
+allp=pairs+sqp; es=Counter(); found=0; none_below=0; worst=0
+for pq in allp:
+    es_=level_star(*pq); es[es_]+=1
+    p=a_type_prime(pq,es_,4*10**6); assert p is not None; found+=1; worst=max(worst,p)
+    if es_>=2:   # one level lower: no prime (the "only if"), searched to 2*10^5
+        assert a_type_prime(pq,es_-1,2*10**5) is None; none_below+=1
+print(f"9a. structure + level formula: {len(allp)} pairs, e* counts {dict(sorted(es.items()))}; prime found at e* for all {found} (largest {worst}); none at e*-1 for {none_below}. ok")
+
+# 9b. Random past-frontier pairs built prime by prime (agree / disagree, exponents up to 8): formula vs prime search.
+rng=random.Random(99); SPL=[q for q in range(5,200,4) if isprime(q)]; tested=0; ec=Counter()
+def gpw(z,k):
+    w=(1,0)
+    for _ in range(k): w=gmul(w,z)
+    return w
+while tested<60:
+    qs=rng.sample(SPL,rng.choice((2,2,3))); z1=(1,0); z2=(1,0); kinds=[]
+    for q in qs:
+        pi=gprimes_dividing(q)[0]; v=rng.choice((1,2,2,4,4,8)) if q<40 else rng.choice((1,2))
+        ag=rng.random()<.5; kinds.append(ag)
+        z1=gmul(z1,gpw(pi,v)); z2=gmul(z2,gpw(pi if ag else conj(pi),v))
+    if all(kinds) or not any(kinds): continue
+    z2=gmul(z2,rng.choice(((1,0),(0,1),(-1,0),(0,-1))))
+    if not past_frontier(z1,z2) or norm(z1)>10**12: continue
+    es_=level_star(z1,z2)
+    if es_>4: continue
+    ec[es_]+=1; tested+=1
+    p=a_type_prime((z1,z2),es_,3*10**7); assert p is not None, (z1,z2,es_)
+    if es_>=2: assert a_type_prime((z1,z2),es_-1,10**5) is None
+print(f"9b. {tested} random past-frontier pairs (2-3 primes, exponents up to 8), e* counts {dict(sorted(ec.items()))}: prime at e*, none at e*-1. ok")
+
+# 9c. Members with general psi values (any 2^e-th root of unity, not only mu_4): A1 = A2, B1, B2 free.
+rng=random.Random(77); mem=vt=0; nonmu4=0
+cases=[(pq,False) for pq in allp[::7]]+[(pq,False) for pq in allp if level_star(*pq)==3]
+for pq,prim in cases:
+    es_=level_star(*pq); p=a_type_prime(pq,es_,4*10**6,prim); D=p-1; s,m=split2(D); t_=s-es_+1
+    I=fast_sqrtm1(p)
+    if psi_full(pq[0],p,es_,I) not in (1,p-1,I,p-I): nonmu4+=1
+    cls=[m*2**(t_-1)*kk%D for kk in range(1,2**(s-t_+1),2)]
+    for _ in range(2):
+        A=(2**(t_-3))*(2*rng.randint(-10**4,10**4)+1)   # m*A1 + m*A2 = 2^(t-2) mod 2^(t-1) with m odd
+        t=[((m*A,m*rng.randint(-10**5,10**5)),pq[0]),((m*A,m*rng.randint(-10**5,10**5)),pq[1])]
+        a=rng.choice([x for x in range(-99,100,2) if gcd(x,p*m)==1])
+        for r in cls: assert S_split(t,p,r)==0
+        for n in range(min(2*D,3000)):
+            if u_mod(n,t,a,D)==0: assert n%D in cls
+        for n in range(12): assert exact_u(n,t,a)!=0
+        for _ in range(3):
+            r=rng.choice(cls); sv=rng.randrange(0,3); mm=p**(sv+1); x=(p**sv*rng.randrange(1,p))%mm
+            n=r+D*(((x-r)*pow(D,-1,mm))%mm)+D*mm*rng.randrange(1,10**6)
+            assert v_p(u_mod(n,t,a,p**5),p,5)==v_p(n,p,5)==sv; vt+=1
+        mem+=1
+print(f"9c. {mem} members at their e* prime ({nonmu4} pairs with psi values outside mu_4): S(r) = 0 mod p^12 at every allowed class, zeros mod D only there, no zero for n < 12, {vt} valuation tests. ok")
+
 print(f"All checks passed in {time.time()-T0:.0f} s.")
