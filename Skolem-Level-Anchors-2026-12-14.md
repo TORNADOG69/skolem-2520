@@ -93,13 +93,23 @@ for every a odd and prime to pm, every B1, B2, and every A ≡ 2^(t−3) mod 2^(
 
 **Checked (section 9 of the checker).** The structure lemma and the formula for e* on all 210 pairs (148 from PR #20 plus 62 square norms): a prime ≡ 1 mod 2^(e*+2) with the right values exists for each (largest first prime 2113), and none exists at level e* − 1 below 2·10^5 for any of the 78 pairs with e* ≥ 2. The same on 60 random past-frontier pairs built prime by prime with exponents up to 8 (e* up to 4, primes searched to 3·10^7). 76 random members at the found primes pass the anchor (S = 0 mod p¹² at every allowed class), the pinning, no zero for n < 12, and 228 valuation tests.
 
+**Theorem 9′ (B-type, proved the same way).** At the same primes, ψ_e(z̄_j) = −ψ_e(z_j) for j = 1, 2 with ψ_e(z2) = ±ψ_e(z1) is possible exactly when 2^e fails to divide g₊ or fails to divide g₋, so the least level is e_B* = 1 + min(v₂(g₊), v₂(g₋)). (The same exponent congruences, with the 2^(e−1) moved to one side.) Then S_k = 2Iζ^k(Im c1 ± Im c2), so the family is: B2 = ∓B1, and A1, A2 free apart from m(A1 + A2) ≡ 2^(t−2) mod 2^(t−1). Every non-square past-frontier pair has e_B* = 1 (this is PR #20's Theorem 3); square norms have e_B* = 2 or more, and all 62 in range have e_B* = 2.
+
+## Theorem 10 (which character patterns occur, any number of roots, proved)
+
+The proofs of Theorems 9 and 9′ use nothing special about two terms. For any Gaussian integers w_1, …, w_r of odd norm (for us the roots z_j and z̄_j), let V be their exponent matrix over the Gaussian primes dividing them (units dropped). For e ≥ 1, a pattern (k_1, …, k_r) mod 2^e is the pattern of exponents of ψ_e(w_1), …, ψ_e(w_r) (with respect to a generator of μ_(2^e)) at some split prime p ≡ 1 mod 2^(e+2), p ∤ ∏N(w_l), if and only if it lies in the column space of V mod 2^e; and then it occurs at infinitely many such p. Necessity: χ = ψ_e∘φ is a homomorphism killing i. Sufficiency: Kummer theory over Q(ζ_(2^(e+2))) and Chebotarev, as in Theorem 9.
+
+So for any number of terms, whether Theorem 7 gives a family for a given root set at level e is finite linear algebra mod 2^e: list the patterns in the column space, and for each, solve the linear conditions S_k = 0 on the c_j. No prime search is needed to decide existence; a search is only needed to name a prime.
+
+**Checked (section 10).** 16 random three-root sets (inert primes and repeated factors allowed), e = 1 and 2: the set of patterns realized by primes below 2·10^5 (e = 1) or 3·10^6 (e = 2) equals the predicted subgroup exactly (sizes 16 to 1024). Section 9d checks Theorem 9′ on all 210 pairs (prime at e_B*, none at e_B* − 1 below 2·10^5) with 40 members.
+
 ## Inert version (Theorem 7′, proved)
 
 For q ≡ 3 mod 4, D = q² − 1 = 2^s·m and ψ(x) = x^(D/2^e) on F_(q²): if ψ(z_j) = ±1 then ψ(z̄_j) = ψ(z_j) (since z̄ ≡ z^q mod q), so every term is A-type and condition 5 is Σ ψ(z_j)A_j = 0. Same proof. This generalizes PR #20 Theorem 4 (e = 1). As with Theorem 4, it needs both signs, so equal-norm members need ψ(z1) ≠ ψ(z2).
 
 ## Labels
 
-- **Proved:** Theorem 7, Corollaries 7a and 7b, Theorem 6, Theorem 7′, the explicit examples, the obstruction for the 16 pairs, and Theorem 9 with its structure lemma (every past-frontier pair, square norm or not, gets an A-type family at level e*). Theorem 9 uses Kummer theory and Chebotarev only for the existence of primes; each family itself is certified by one explicit prime.
+- **Proved:** Theorem 7, Corollaries 7a and 7b, Theorem 6, Theorem 7′, the explicit examples, the obstruction for the 16 pairs, Theorem 9 with its structure lemma (every past-frontier pair, square norm or not, gets an A-type family at level e*), Theorem 9′ (B-type, level e_B*) and Theorem 10 (exact set of character patterns for any number of roots). Theorem 9 uses Kummer theory and Chebotarev only for the existence of primes; each family itself is certified by one explicit prime.
 - **Checked:**
   - Level-t pinning exhaustively for t = 2..5 (11,049,088 cases; t = 4 with two terms on a sample of z).
   - The Teichmüller identity ω(x)^(m·2^(t−1)·k') = lift of ψ(x)^k' mod p^10, for every x and level at nine primes up to 257.
@@ -109,17 +119,17 @@ For q ≡ 3 mod 4, D = q² − 1 = 2^s·m and ψ(x) = x^(D/2^e) on F_(q²): if �
   - Coverage counts and the 16-pair obstruction, from the 148-pair list of PR #20.
   - Controls: moving the constrained coefficient by one breaks the anchor in all 80 members tried.
   - Square norms: the 62 pairs below 1500² and their families; 24 random members on six of them pass the anchor, pinning and small-n tests.
-  - Theorem 9: see its section (210 listed pairs, 60 random pairs, 76 members).
+  - Theorems 9, 9′ and 10: see their sections (210 listed pairs, 60 random pairs, 116 members, 16 random three-root sets).
   - Theorem 7′ has no random-member test of its own beyond PR #20's Theorem 4 tests (the e = 1 case).
 - **Guess:** pushing t down and taking all split primes, every residue of A1 + A2 except 0 (where Theorem 5 of PR #20 puts the only zero at n = 0 anyway) might be reachable on some hyperplane. Not shown: the levels counted here use different hyperplanes and different m.
 
 ## Reproduce
 
-    python3 -I check_skolem_level_anchors.py      # about 35 s, standard library only
+    python3 -I check_skolem_level_anchors.py      # about 1 min, standard library only
 
 ## Handoff for Codex Astra 2
 
-- **Proved:** PR #20's one-class recipe works at every 2-power level t: pin zeros to n ≡ 2^(t−1) mod 2^t with ΣA ≡ 2^(t−2) mod 2^(t−1), then cancel the constant term at all 2^(s−t) classes with a character of order 2^(s−t+1). Closed forms when the character values are ±1 (7a) or in μ4 (7b). New A-type families (A1 = A2, B free) at the quadratic level (Theorem 6) for 132 of 148 pairs; the other 16 are provably excluded there but covered at a higher level. Theorem 9: every past-frontier pair gets an A-type family, at the exact level e* = 1 + max(v₂(g₊), v₂(g₋)) read off from how z1 and z2 split the primes of N; this includes all square-norm pairs, which PR #20 couldn't reach.
+- **Proved:** PR #20's one-class recipe works at every 2-power level t: pin zeros to n ≡ 2^(t−1) mod 2^t with ΣA ≡ 2^(t−2) mod 2^(t−1), then cancel the constant term at all 2^(s−t) classes with a character of order 2^(s−t+1). Closed forms when the character values are ±1 (7a) or in μ4 (7b). New A-type families (A1 = A2, B free) at the quadratic level (Theorem 6) for 132 of 148 pairs; the other 16 are provably excluded there but covered at a higher level. Theorem 9: every past-frontier pair gets an A-type family, at the exact level e* = 1 + max(v₂(g₊), v₂(g₋)) read off from how z1 and z2 split the primes of N; this includes all square-norm pairs, which PR #20 couldn't reach. B-type families at level e_B* = 1 + min(v₂(g₊), v₂(g₋)) (Theorem 9′). For any number of terms, which character patterns occur is exactly the column space of the exponent matrix mod 2^e (Theorem 10), so family existence is finite linear algebra.
 - **Open:** whether some single hyperplane is certified for every residue of ΣA; relaxing c ≡ 0 mod m (PR #20 Theorem 3′ does it only partly); values of order 8 and up in closed form; whether any of this is in the literature.
-- **Next step:** for one pair, union all levels and primes on a fixed hyperplane and see which residues of (A1, A2) stay uncovered.
+- **Next step:** the constructed-family line is now essentially complete (existence is decided by Theorem 10). Further progress on real open instances (the Hard preset, the order-10 Positivity case) needs an effective approximation or transcendence input that isn't available; don't spend more time widening families.
 - **Run the checker:** see Reproduce.

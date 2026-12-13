@@ -428,4 +428,81 @@ for pq,prim in cases:
         mem+=1
 print(f"9c. {mem} members at their e* prime ({nonmu4} pairs with psi values outside mu_4): S(r) = 0 mod p^12 at every allowed class, zeros mod D only there, no zero for n < 12, {vt} valuation tests. ok")
 
+
+# 9d. B-type version: psi(zbar_j) = -psi(z_j), psi(z2) = +-psi(z1); then B2 = -+B1 and A1, A2 are free apart from
+#     the pinning class of A1 + A2. Level formula e_B* = 1 + min(v2(g+), v2(g-)).
+def b_type_prime(pq,e,bound):
+    N=norm(pq[0]); step=2**(e+2)
+    for p in range(step+1,bound,step):
+        if N%p==0 or not mr_prime(p): continue
+        I=fast_sqrtm1(p); x1,x1b,x2,x2b=[psi_full(z,p,e,I) for z in (pq[0],conj(pq[0]),pq[1],conj(pq[1]))]
+        if (x1+x1b)%p==0 and (x2+x2b)%p==0 and (x1==x2 or (x1+x2)%p==0): return p,I
+    return None
+rng=random.Random(41); eb=Counter(); bm=0
+for pq in allp:
+    ag,dis=agree_split(*pq); ebs=1+min(v2(gcdl(ag)),v2(gcdl(dis))); eb[ebs]+=1
+    res=b_type_prime(pq,ebs,4*10**6); assert res is not None
+    if ebs>=2: assert b_type_prime(pq,ebs-1,2*10**5) is None
+    if bm<40:
+        p,I=res; D=p-1; s,m=split2(D); t_=s-ebs+1
+        sg=1 if psi_full(pq[0],p,ebs,I)==psi_full(pq[1],p,ebs,I) else -1
+        cls=[m*2**(t_-1)*kk%D for kk in range(1,2**(s-t_+1),2)]
+        while True:
+            A1,A2=rng.randint(-10**5,10**5),rng.randint(-10**5,10**5)
+            if (m*(A1+A2))%2**(t_-1)==(2**(t_-2))%2**(t_-1): break
+        B=rng.randint(-10**5,10**5)
+        t=[((m*A1,m*B),pq[0]),((m*A2,-sg*m*B),pq[1])]
+        for r in cls: assert S_split(t,p,r)==0
+        for n in range(min(2*D,3000)):
+            if u_mod(n,t,1,D)==0: assert n%D in cls
+        for n in range(12): assert exact_u(n,t,1)!=0
+        bm+=1
+print(f"9d. B-type: e_B* = 1 + min(v2(g+), v2(g-)) on all {len(allp)} pairs (counts {dict(sorted(eb.items()))}), prime at e_B*, none at e_B*-1; {bm} members (A1, A2 free in their class, B2 = -+B1) pass. ok")
+
+# ---------- 10. Theorem 10: which character patterns occur, for any number of roots (linear algebra mod 2^e).
+def exp_rows(zs):
+    """rows = exponent vectors of z over the Gaussian primes dividing any z (units dropped), columns listed once."""
+    cols=[]
+    for z in zs:
+        for q in factor(norm(z)):
+            if q==2: continue
+            for pi in (gprimes_dividing(q) if q%4==1 else [(q,0)]):
+                if not any(assoc(pi,c) for c in cols): cols.append(pi)
+    return [[gval(z,c) for c in cols] for z in zs]
+def predicted(zs,e):
+    rows=exp_rows(zs); M=2**e; gens=[tuple(r[j]%M for r in rows) for j in range(len(rows[0]))]
+    S={tuple([0]*len(zs))}
+    for g in gens:
+        new=set(S)
+        for _ in range(M):
+            new|={tuple((a+b)%M for a,b in zip(x,g)) for x in new}
+        S=new
+    return S
+def realized(zs,e,bound):
+    N=1
+    for z in zs: N*=norm(z)
+    step=2**(e+2); out=set(); M=2**e
+    for p in range(step+1,bound,step):
+        if N%p==0 or not mr_prime(p): continue
+        I=fast_sqrtm1(p); g=next(x for x in range(2,p) if pow(x,(p-1)//2,p)!=1); z0=pow(g,(p-1)//M,p)
+        lg={pow(z0,k,p):k for k in range(M)}
+        out.add(tuple(lg[psi_full(z,p,e,I)] for z in zs))
+    return out
+rng=random.Random(10); rep=[]
+for e,bound,ntr in ((1,2*10**5,12),(2,3*10**6,4)):
+    done=0
+    while done<ntr:
+        k=3; zs=[]
+        while len(zs)<k:
+            z=(rng.randint(-40,40),rng.randint(-40,40))
+            if norm(z)%2 and norm(z)>1: zs+= [z]
+        roots=[w for z in zs for w in (z,conj(z))]
+        pr=predicted(roots,e)
+        if e==2 and len(pr)>1024: continue
+        rl=realized(roots,e,bound)
+        assert rl<=pr, (zs,e)            # nothing outside the linear-algebra prediction occurs
+        assert rl==pr, (zs,e,len(rl),len(pr))   # and with enough primes, everything predicted occurs
+        rep.append(len(pr)); done+=1
+print(f"10. patterns of (psi(z_j), psi(zbar_j)) for {len(rep)} random 3-root sets (e = 1 and 2): primes realize exactly the subgroup predicted by the exponent matrix mod 2^e (sizes {sorted(rep)}). ok")
+
 print(f"All checks passed in {time.time()-T0:.0f} s.")
