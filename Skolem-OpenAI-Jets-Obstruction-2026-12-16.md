@@ -37,7 +37,7 @@ h_2 > (n/2) log 13 from the 13-adic part.
 ## 2. The Beal-paper master inequality loses by a factor of about 4 (estimate)
 
 The 3-term route (#27, #29) gives a coprime triple a + b = c with a tiny, b a square, and c = 13^n·m/d² with
-m = N(D) or N(E) about 5^n. Beal's Theorem 1.2 machinery needs gains above H/6 on the cover D. Using the paper's
+m = N(D) or N(E) about 5^n. The Beal paper's height argument (its theorem on primes of order three) needs gains above H/6 on the cover D. Using the paper's
 own rates: the 13^n part gains .146745 per unit of order, about 0.376 n in total. The target is H/6 ≈ 0.696 n,
 and primes of order one or two (all of m, and every prime of b) cost about .235 log p each, about 0.869 n
 more. The gain is short by a factor of about 4.2. It works in Beal's setting because there almost all the
