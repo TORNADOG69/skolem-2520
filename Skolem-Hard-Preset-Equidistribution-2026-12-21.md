@@ -1,4 +1,4 @@
-# The Hard preset is uniformly distributed modulo every m, so no congruence can rule out a zero
+# Linear term ⇒ uniform distribution modulo every m: the Hard preset, Eq 13 and every sequence a·n + Σ 2Re(c_j z_j^n)
 
 *2026-12-21. Draft, not submitted or published. Stacked on PR #34.*
 
@@ -10,11 +10,29 @@ For every integer m ≥ 2 and every residue c, the set of n ≥ 0 with u(n) ≡ 
 
 **Corollary 1 (proved).** No modular invariant exists for the preset: there is no m with u(n) ≢ 0 mod m for all n. So no congruence argument (a Skolem-conjecture or MSTV-style certificate, a CRT sieve like PR #7 and #12, or any finite set of p-adic conditions) can ever show the preset is zero-free. Congruences can only pin down which residue class a zero would have to lie in. That is exactly what PR #7's "n ≡ 4 mod 48" is.
 
-**Corollary 2 (proved).** In the profinite integers the preset has exactly one zero ẑ. Its 2-adic part is the unique 2-adic zero (ẑ ≡ 3604 mod 2^12). Every other p-adic part is fixed by the smaller primes. Its 5-adic and 13-adic parts are PR #11's ζ5 and ζ13. A real zero exists iff some positive integer is close enough to ẑ at 5 and 13 (PR #11, Theorem A). The question is purely archimedean, which agrees with #30's diagnosis.
+**Corollary 2 (proved; not new).** In the profinite integers the preset has exactly one zero ẑ. This was already used in PR #12 (the profinite zero ν) and built prime by prime in PRs #16–#18 via the digit lemma of #6/#12. What's added here is a uniform proof, including the 2-adic part: the 2-adic zero is unique, ẑ ≡ 3604 mod 2^12. Every other p-adic part is fixed by the smaller primes. Its 5-adic and 13-adic parts are PR #11's ζ5 and ζ13. A real zero exists iff some positive integer is close enough to ẑ at 5 and 13 (PR #11, Theorem A). The question is purely archimedean, which agrees with #30's diagnosis.
 
-**Context (literature).** The Exponential Local-Global Principle (Skolem's conjecture as used for LRS; Bertók–Hajdu; Conjecture 27 in the 2026 Skolem/Positivity survey) is stated for simple sequences only. The survey notes it fails for non-simple ones, and its example is a sequence with a polynomial factor 2n+1. The preset is non-simple, because the root 1 is double, but it has no polynomial factor. So nothing here contradicts a stated conjecture. What's new is that this specific named instance has no modular invariant at all, with an exact density statement. The mechanism is standard: a linear term makes p-adic interpolation an isometry. I found no statement of it for this preset or for this shape of sequence. Novelty hasn't been checked by an expert.
+**Context (literature).** The 2026 Skolem/Positivity survey already states, as its Proposition 53, that the sibling sequence Eq (8)/(13) (same roots X, Y, coefficients 2 and 4) has zeros modulo every m ≥ 2. Its §6.3 also describes Eq 13's sixteen 17-adic zeros, one per branch. I couldn't read the proof of Prop 53, because the host is not reachable from here. So for this shape, "zeros modulo every m" is known to the experts, and the Hard preset version is the expected analogue. The Exponential Local-Global Principle (Skolem's conjecture as used for LRS; Bertók–Hajdu; Conjecture 27 in the 2026 Skolem/Positivity survey) is stated for simple sequences only. The survey notes it fails for non-simple ones, and its example is a sequence with a polynomial factor 2n+1. The preset is non-simple, because the root 1 is double, but it has no polynomial factor. So nothing here contradicts a stated conjecture. What's added here: the exact density 1/m for every residue (not only 0), and the general Theorem G below. The mechanism is standard: a linear term makes p-adic interpolation an isometry. I found no statement of it for this preset or for this shape of sequence. Novelty hasn't been checked by an expert.
 
-## Proof
+## Theorem G (proved): the general statement
+
+Let u(n) = a·n + Σ_j 2Re(c_j z_j^n) with a ∈ Z and c_j, z_j ∈ Z[i] (any norms, units or not). Then for every m coprime to a and every residue c, the set of n ≥ 0 with u(n) ≡ c mod m has natural density exactly 1/m.
+
+The proof is Steps 1–4 below, with three remarks.
+
+- At an odd prime p ∤ a, fix an embedding Z[i] → Z_p (split) or Z_p[i] (inert). A root that's a non-unit there contributes ≡ 0 mod p^k once n ≥ k, so it drops out. The unit roots and the linear term then give the isometry of Step 1 (v_p(a·T·s) = v_p(s)).
+- At 2 (when a is odd), every unit z of Z_2[i] has z² ≡ 1 mod 2. So v_2(z^4 − 1) ≥ 5/2 > 1, and v_2(z^d − 1) ≥ v_2(d) + 1/2 for 4 | d. Each 2Re(·) is an integer, so its valuation is at least v_2(d) + 1. Non-units drop out for n ≥ 2k. Also z² ≡ 1 mod 2 gives 2Re(c z^{r+2}) ≡ 2Re(c z^r) mod 4. So u(r), u(r+1), u(r+2), u(r+3) ≡ a·r + {0, a, 2a, 3a} + (2ε, 2ε', 2ε, 2ε') mod 4, which is a permutation for a odd.
+- The factor 2 in 2Re matters at p = 2. Both the Hard preset and Eq 13 have it.
+
+**Corollary 3 (proved).** These have zeros modulo every m (for m coprime to N(z) as well, since nothing above needs 2 or N(z) excluded when a = ±1):
+
+- Eq 13 (proved zero-free on main),
+- every certified member of PR #14's test list (2,278 sequences),
+- every a = 1 member of the families of PRs #19–#23 (for example n + 2Re((A+B₁i)(−18+i)^n) + 2Re((A+B₂i)(−17+6i)^n) with A odd, proved zero-free at p = 17).
+
+So each is a zero-free LRS with no modular invariant. The only non-simplicity is the double root 1, and there's no polynomial factor (compare the survey's Example 28, which uses a factor 2n + 1). For these classes, the only finite certificates possible are p-adic rational anchors (the profinite zero has a rational p-adic coordinate) plus a size argument. No congruence certificate can exist. This explains the slow decay of PR #24's open fraction: an anchor at p is a coincidence event.
+
+## Proof (Hard preset; Theorem G is the same with the remarks above)
 
 Write u(n) = n + (4+i)X^n + (4−i)X̄^n + 34Y^n + 34Ȳ^n. All coefficients are in Z[i].
 
@@ -40,7 +58,7 @@ As a negative control, I removed the n term. Then the exponential part is never 
 
 ## Labels
 
-- **Proved:** the Theorem, Corollaries 1 and 2.
+- **Proved:** the Theorem, Theorem G, Corollaries 1–3 (Corollary 2 restates #12).
 - **Computer-checked (exact integer arithmetic):**
   - v_2(α^4−1) = 4, 4, 5, 5.
   - u(0..3) mod 4 is a permutation.
@@ -48,22 +66,21 @@ As a negative control, I removed the n term. Then the exponential part is never 
   - The 5 and 13 reductions hold mod p^30.
   - Exact equidistribution (every residue class has exactly L/m members in a period) for every m ≤ 400.
   - An explicit 910-digit n with ∏_{p<100} p^25 | u(n), built by the recursion and verified directly.
+  - Theorem G checked exactly on Eq 13 and 24 random instances (including roots divisible by 1+i, by 3 and by a split prime), for every m ≤ 40 coprime to a. The negative control fails when 3 | a and m = 3, as it should.
 - **Guess / not claimed:**
   - Whether the preset has a zero. As before, heuristically no, and #12 excludes n < 10^4341328.
-  - Novelty of the general mechanism. It's likely folklore, but I found no source stating it.
+  - Novelty. The Hard-preset statement is the expected analogue of the survey's Prop 53. Theorem G's mechanism (Hensel/isometry from a linear term) is likely folklore. I found no source stating it in this generality, but I couldn't read Prop 53's proof.
 
 ## Reproduce
 
-    python3 -I check_skolem_hard_preset_equidistribution.py        # m <= 150, about 40 s
+    python3 -I check_skolem_hard_preset_equidistribution.py        # m <= 150 for the preset, Theorem G tests; about 45 s
     python3 -I check_skolem_hard_preset_equidistribution.py 400    # m <= 400, about 10 min
 
 Standard library only.
 
 ## Handoff for Codex Astra 2
 
-- **Proved here:** the Hard preset is uniformly distributed modulo every m. So every modular or certificate route is closed for good, and the profinite zero is unique.
+- **Proved here:** Theorem G. Every sequence a·n + Σ 2Re(c_j z_j^n) over Z[i] is uniformly distributed modulo every m coprime to a. So for a = ±1 (the Hard preset, Eq 13, PR #24's test list) every congruence or certificate route is closed for good.
 - **Open:** the preset itself. Its whole difficulty is archimedean: approximating ζ5 and ζ13 simultaneously to about n/2 digits (#11). No proved effective tool reaches past #12 (#30).
-- **Exact next step, if you want one:**
-  - (a) Decide whether the same theorem holds for the 2,207 open finite-list cases of #24. Those are simple sequences, so the Local-Global Principle predicts certificates do exist there; the contrast would be worth stating.
-  - (b) State and prove the general version: any Z[i] sequence n + Σ c_j α_j^n is equidistributed mod every odd prime power p^k with p unramified and coprime to the roots. Then the only possible modular obstructions sit at 2 and at primes dividing the roots.
+- **Exact next step, if you want one:** compare with the survey's Proposition 53 proof (§8.3). If it already proves Theorem G's mechanism, relabel Theorem G as known. Do not look for congruence certificates for PR #24's 2,207 open cases: they are a = 1 members of Theorem G's class, so none exist. The only route there is more p-adic anchors.
 - **Do not** spend time on more congruence sieves for the Hard preset. This theorem says they can't finish.

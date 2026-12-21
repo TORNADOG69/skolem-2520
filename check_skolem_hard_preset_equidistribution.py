@@ -166,4 +166,44 @@ for p in P: m *= p**K
 check("6. explicit n (%d digits) with prod_{p<100} p^25 | u(n); 2-adic zero = %d mod 2^%d" % (len(str(n)), res[2] % 2**12, 12),
       u_mod(n, m) == 0)
 
+# 7. Theorem G: a*n + sum_j 2Re(c_j z_j^n) over Z[i] is equidistributed mod every m coprime to a.
+#    Random instances (units, non-units at 2, split and inert primes dividing roots), plus Eq 13.
+import random
+random.seed(20261221)
+def periodG(m):
+    L = 1
+    for p in primes(m):
+        k = 0; mm = m
+        while mm % p == 0: mm //= p; k += 1
+        if not k: continue
+        P = 2**k if p == 2 else (p-1 if p % 4 == 1 else p*p-1) * p**k
+        L = L*P // math.gcd(L, P)
+    return L
+def uniform_G(a, terms, m, n0=80):
+    L = periodG(m); cnt = [0]*m
+    pw = [gpow(z, n0, m) for _, z in terms]
+    for n in range(n0, n0 + L):
+        s = a*n
+        for j, (c, z) in enumerate(terms):
+            s += 2*gmul(c, pw[j], m)[0]; pw[j] = gmul(pw[j], z, m)
+        cnt[s % m] += 1
+    return all(x == L // m for x in cnt)
+instances = [(1, [((2, 0), (-4, 7)), ((4, 0), (8, 1))])]          # Eq 13 itself
+while len(instances) < 25:
+    a = random.choice([1, -1, 1, 3, 5, 2, 7, 15])
+    terms = [((random.randint(-9, 9), random.randint(-9, 9)), (random.randint(-12, 12), random.randint(-12, 12)))
+             for _ in range(random.randint(1, 3))]
+    terms.append(((random.randint(1, 5), 0), random.choice([(3, 0), (1, 1), (2, 2), (5, 0), (2, -1)])))  # inert / ramified / split-divisible roots
+    instances.append((a, terms))
+badG = []
+for a, terms in instances:
+    for m in range(2, 41):
+        if math.gcd(m, a) != 1: continue
+        if not uniform_G(a, terms, m): badG.append((a, terms, m))
+check("7. Theorem G: Eq 13 and 24 random instances are exactly equidistributed mod every m <= 40 coprime to a", not badG)
+# negative control: m sharing a factor with a can fail
+ctrl = [(a, t) for a, t in instances if a % 3 == 0]
+fails_when_shared = any(not uniform_G(a, t, 3) for a, t in ctrl) if ctrl else True
+check("7b. negative control: with 3 | a, some instance is not equidistributed mod 3", fails_when_shared)
+
 print("ALL CHECKS PASSED" if ok else "SOME CHECK FAILED"); sys.exit(0 if ok else 1)
