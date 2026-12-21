@@ -1,0 +1,69 @@
+# The Hard preset is uniformly distributed modulo every m, so no congruence can rule out a zero
+
+*2026-12-21. Draft, not submitted or published. Stacked on PR #34.*
+
+Preset (SKOLEM tool, "New Hard order-6"): u(n) = n + 2 Re((4+i) X^n) + 68 Re(Y^n), X = −4+7i, Y = 8+i, giving 76, 499, 4134, 37393, … .
+
+## Theorem (proved)
+
+For every integer m ≥ 2 and every residue c, the set of n ≥ 0 with u(n) ≡ c (mod m) has natural density exactly 1/m. In particular m | u(n) for infinitely many n, for every m.
+
+**Corollary 1 (proved).** No modular invariant exists for the preset: there is no m with u(n) ≢ 0 mod m for all n. So no congruence argument (a Skolem-conjecture or MSTV-style certificate, a CRT sieve like PR #7 and #12, or any finite set of p-adic conditions) can ever show the preset is zero-free. Congruences can only pin down which residue class a zero would have to lie in. That is exactly what PR #7's "n ≡ 4 mod 48" is.
+
+**Corollary 2 (proved).** In the profinite integers the preset has exactly one zero ẑ. Its 2-adic part is the unique 2-adic zero (ẑ ≡ 3604 mod 2^12). Every other p-adic part is fixed by the smaller primes. Its 5-adic and 13-adic parts are PR #11's ζ5 and ζ13. A real zero exists iff some positive integer is close enough to ẑ at 5 and 13 (PR #11, Theorem A). The question is purely archimedean, which agrees with #30's diagnosis.
+
+**Context (literature).** The Exponential Local-Global Principle (Skolem's conjecture as used for LRS; Bertók–Hajdu; Conjecture 27 in the 2026 Skolem/Positivity survey) is stated for simple sequences only. The survey notes it fails for non-simple ones, and its example is a sequence with a polynomial factor 2n+1. The preset is non-simple, because the root 1 is double, but it has no polynomial factor. So nothing here contradicts a stated conjecture. What's new is that this specific named instance has no modular invariant at all, with an exact density statement. The mechanism is standard: a linear term makes p-adic interpolation an isometry. I found no statement of it for this preset or for this shape of sequence. Novelty hasn't been checked by an expert.
+
+## Proof
+
+Write u(n) = n + (4+i)X^n + (4−i)X̄^n + 34Y^n + 34Ȳ^n. All coefficients are in Z[i].
+
+**Step 1. Odd p with p ∤ 65.** In Z_p[i], X, X̄, Y, Ȳ are units. Let T = T_p be p−1 if p ≡ 1 mod 4 and p²−1 if p ≡ 3 mod 4. Then α^T ≡ 1 mod p for each root α. Fix r mod T, and compare n = r + Tt with n' = r + Tt' where t' > t and s = t'−t. Then u(n') − u(n) = Ts + Σ c α^n (α^{Ts} − 1). Since p is odd and α^T ∈ 1 + pZ_p[i], we get v_p(α^{Ts} − 1) ≥ 1 + v_p(s). T is prime to p, so v_p(u(n') − u(n)) = v_p(s) exactly.
+
+So on each class r mod T, the map t mod p^k ↦ u(r+Tt) mod p^k is well defined and injective, hence a bijection of Z/p^k. Each residue c mod p^k is hit by exactly one class of n mod T·p^k inside each class r mod T. This class is a function n mod p^k = φ_{p,k,c}(n mod T_p). Every prime factor of T_p divides p²−1, so it is smaller than p.
+
+**Step 2. p = 5 and p = 13.** X = −(2−i)(3−2i) and Y = (2−i)(3+2i). At the place 2−i ↦ 0 over 5 (i ↦ 2), X^n and Y^n are ≡ 0 mod 5^n. So u(n) ≡ H5(n) = n + (4−i)X̄^n + 34Ȳ^n mod 5^n, with X̄ and Ȳ units of order dividing 4 mod 5. At 3−2i ↦ 0 over 13 (i ↦ 8), u(n) ≡ H13(n) = n + (4−i)X̄^n + 34Y^n mod 13^n, with units of order dividing 12. This is PR #11's reduction. Step 1 applies verbatim to H5 with T = 4 and to H13 with T = 12, for n ≥ k.
+
+**Step 3. p = 2.** In Z_2[i], v_2(X^4 − 1) = v_2(X̄^4 − 1) = 4 and v_2(Y^4 − 1) = v_2(Ȳ^4 − 1) = 5, normalised so v_2(2) = 1. Since these exceed 1, v_2(α^d − 1) = v_2(α^4 − 1) + v_2(d/4) ≥ v_2(d) + 2 for 4 | d. So for 4 | d, v_2(u(n+d) − u(n)) = v_2(d). On each class r mod 4, u is a 2-adic isometry of r + 4Z_2 onto u(r) + 4Z_2. Also u(0), u(1), u(2), u(3) ≡ 0, 3, 2, 1 mod 4, a permutation, and u(n) ≡ n mod 2. So n mod 2^k ↦ u(n) mod 2^k is a bijection of Z/2^k for every k. The period of u mod 2^k is 2^k.
+
+**Step 4. Combining.** Let m = ∏ p^{k_p}. Let L be the least common multiple of the periods: 2^{k_2}; T_p p^{k_p} for odd p ∤ 65; T·p^{k} for 5 and 13 (on n ≥ max k). Write n mod L by CRT as its components at each prime dividing L. Go through the primes dividing m in increasing order. The condition u(n) ≡ c mod p^{k_p} fixes n mod p^{k_p} as a function of n mod T_p (no input at 2). That input is made only of components at smaller primes, which are already chosen. So exactly a 1/p^{k_p} fraction of the choices for the p-component survive, independently of the earlier choices. The total fraction is 1/m. ∎
+
+Corollary 2 follows from Step 4 and compactness. The same increasing-prime recursion gives a unique compatible system of components, and Step 3 makes the 2-component unique.
+
+**Break attempt.** I looked for the three weak spots.
+
+- p = 2: v_2(α^4−1) ≥ 3 is needed for the isometry, and it holds with room to spare.
+- Primes dividing the roots: only 5 and 13, both handled by #11's reduction with an n ≥ k pre-period. That doesn't change densities.
+- Cycles in the "depends on smaller primes" order: T_p's prime factors are below p for p ≥ 3, and 2 depends on nothing.
+
+As a negative control, I removed the n term. Then the exponential part is never 0 mod 7 and is badly non-uniform mod 3, 4 and 8. So the linear term is what drives the theorem, and the checker isn't vacuous.
+
+## Labels
+
+- **Proved:** the Theorem, Corollaries 1 and 2.
+- **Computer-checked (exact integer arithmetic):**
+  - v_2(α^4−1) = 4, 4, 5, 5.
+  - u(0..3) mod 4 is a permutation.
+  - α^{T_p} ≡ 1 mod p, and T_p has only smaller prime factors, for all odd p < 3000 other than 5 and 13.
+  - The 5 and 13 reductions hold mod p^30.
+  - Exact equidistribution (every residue class has exactly L/m members in a period) for every m ≤ 400.
+  - An explicit 910-digit n with ∏_{p<100} p^25 | u(n), built by the recursion and verified directly.
+- **Guess / not claimed:**
+  - Whether the preset has a zero. As before, heuristically no, and #12 excludes n < 10^4341328.
+  - Novelty of the general mechanism. It's likely folklore, but I found no source stating it.
+
+## Reproduce
+
+    python3 -I check_skolem_hard_preset_equidistribution.py        # m <= 150, about 40 s
+    python3 -I check_skolem_hard_preset_equidistribution.py 400    # m <= 400, about 10 min
+
+Standard library only.
+
+## Handoff for Codex Astra 2
+
+- **Proved here:** the Hard preset is uniformly distributed modulo every m. So every modular or certificate route is closed for good, and the profinite zero is unique.
+- **Open:** the preset itself. Its whole difficulty is archimedean: approximating ζ5 and ζ13 simultaneously to about n/2 digits (#11). No proved effective tool reaches past #12 (#30).
+- **Exact next step, if you want one:**
+  - (a) Decide whether the same theorem holds for the 2,207 open finite-list cases of #24. Those are simple sequences, so the Local-Global Principle predicts certificates do exist there; the contrast would be worth stating.
+  - (b) State and prove the general version: any Z[i] sequence n + Σ c_j α_j^n is equidistributed mod every odd prime power p^k with p unramified and coprime to the roots. Then the only possible modular obstructions sit at 2 and at primes dividing the roots.
+- **Do not** spend time on more congruence sieves for the Hard preset. This theorem says they can't finish.
