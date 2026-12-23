@@ -240,6 +240,33 @@ The condition is exact: on 6,000 random tuples, every "safe" tuple has no zero m
 
 The checker re-verifies every certificate without Gaussian arithmetic: it rebuilds u mod m from the integer recurrence (checked against the definition for 40 terms), finds the exact period, lists the zero set over a full period and runs the CRT intersection again.
 
+**Independent attack (Dec 23).** A fresh session wrote its own checkers from scratch (folder independent-break-20261223/) and tried to break Theorem 13.3 and the sweep. Theorem 13.3: the proof was rechecked by hand, and both directions held on 5,200 tuples mod 32 and mod 64 (coefficients up to 10^12, edge cases included), with no exact zero below n = 200 on the safe ones. Sweep: all 3,340 certificates re-verified by cycle detection plus CRT, and all 20 null rows have a real zero (each at n = 1). The verifier was itself tested on 150 certificates with one modulus removed: it rejected 94, and for 65 of those it found a real common zero. Nothing broke.
+
+**Theorem 13.4 (one prime, proved).** Let q be an odd prime not dividing N(z1)N(z2). If 1 − 4E(r) is a non-square mod q for every exponential branch r mod T_q, where E(r) = 2Re(z1^r) + 2Re(z2^r) mod q, then n² + n + 2Re(z1^n) + 2Re(z2^n) has no zero. Proof: n² + n + E ≡ 0 mod q needs a root of x² + x + E in F_q, so its discriminant 1 − 4E must be a square. This works for split and inert q alike, because n mod q and n mod T_q are independent. The family is infinite across norms: for example, whenever z1 ≡ z2 ≡ 1 mod q and −15 is a non-square mod q. Computer-checked: one prime below 400 settles only 23 of the 3,340 sweep sequences by itself (q = 7, 11, 37, 157). The others need between 2 and 32 moduli at once (the median is 3). So there is no one-prime theorem behind the sweep. Its certificates really are combinations, which is what the halving heuristic predicts.
+
+**Step 2, answered as far as it goes.** For n² + n, the prime 2 gives nothing (see above), and a single prime tied to the pair settles 23 of 3,340. "Every zero-free pair has a certificate" is, by Fact 13.1, the statement that no such sequence has a zero in the profinite integers. We could not prove it in general, and we found no counterexample: all 3,340 zero-free pairs below norm 3000 have certificates. It stays a heuristic (open).
+
+**Theorem 13.5 (where Theorem G's mechanism works, proved).** Let p be an odd prime not dividing any N(z_j), and T_p the lcm of the orders of the z_j mod p (prime to p). Suppose P induces a bijection of Z_p, that is, P permutes Z/p and P' has no root mod p. Then on every branch n = r + T_p·t, the map t ↦ u(n) is an isometry of Z_p onto itself, so u is equidistributed mod p^k on every branch. Proof: z_j^(T_p) ≡ 1 mod p, so the exponential part changes by an element of p(t − s)Z_p between t and s. The map t ↦ P(r + T_p t) is an isometry because P is. Adding a perturbation that is strictly contracting keeps it an isometry, and an isometry of Z_p into itself is onto. For P = an + d this is exactly the condition p ∤ a, which is Theorem G at odd p.
+
+**Theorem 13.6 (exact boundary, proved; one half rests on Theorem G).** For P in Z[x], the following are equivalent.
+- (i) For every exponential part Σ 2Re(c_j z_j^n) with c_j, z_j in Z[i], the sequence u = P + Σ 2Re(c_j z_j^n) has a zero mod every m (so no congruence certificate).
+- (ii) P(n) = ±n + d.
+
+(ii) ⇒ (i) is Theorem G (PR #35) for m prime to the norms. For the other m it is only computer-checked (all m ≤ 60, random parts with even or odd norms).
+
+(i) ⇒ (ii): if P is not ±n + d, we build an exponential part with a certificate.
+- **deg P = d ≥ 2.** Take a prime p ≡ 1 mod d not dividing the leading coefficient. By Hermite's criterion, P is not a permutation of F_p, so some residue v is missed. Put z1 = 1 + p, z2 = 1 + pi and c1 = k, c2 = 1 with 2k + 2 ≡ −v mod p. Then u ≡ P(n) − v ≢ 0 mod p.
+- **P = an + d, with a = 0 or an odd prime p | a.** Then u ≡ d + E mod p. The same choice of z gives u ≡ 1 mod p.
+- **a = ±2^j, d odd.** u is odd.
+- **a = ±2^j, j ≥ 2, d even.** Take z_j ≡ 1 mod 2^(j+2) and c with d + 2s ≡ 2 mod 2^(j+1). The residue 2 is neither 0 nor 2^j.
+- **a = ±2, d even.** No constant exponential part works, since 2n covers all even residues mod 8. An exhaustive search found a one-term certificate mod 8 for each d mod 8 (z = −2 − 3i), which the checker re-verifies.
+
+Checker: 400 random P (degrees 0 to 5, linear a in {0, ±2, ±3, ±4, …}) each get a verified certificate.
+
+So "linear with a = ±1" is exactly the class where congruences can never help, whatever the exponential part. Every other polynomial part admits certificates for suitable exponential parts. For a fixed exponential part, whether one exists is the profinite-zero question of Fact 13.1. That holds in every case we tested and is open in general.
+
+**Literature for 13.4 to 13.6.** Hermite's criterion and the permutation criterion for Z/p^k are textbook (Lidl–Niederreiter, Finite Fields, ch. 7). Theorem 13.5's isometry is the same mechanism as the survey's §5.3 proof for Eq (8). The equivalence 13.6 as a classification is not stated in the survey (as far as the copy we could read goes), in LICS 2022, or in Bacik's 2026 paper. It is elementary, so it is probably known to experts in some form. Treat it as a clean statement of folklore, not a discovery.
+
 **What this means.**
 - The degree > 1 block in section 12 is real for the anchor method (the extra p-adic zeros exist), but it is not an obstruction to settling these sequences. Degree 1 is the hard case, and degree >= 2 is easier, which is the reverse of what section 12 suggested.
 - Theorem G is sharp in the polynomial degree: equidistribution, and with it the absence of certificates at primes not dividing a, is special to linear P.
@@ -259,13 +286,15 @@ All checkers are standard Python 3 (PRs #18 and #19 also use sympy, #19 numpy). 
     python3 -I check_skolem_level_anchors.py                 # PR #23, sections 5 to 7 of this note
     python3 -I check_skolem_n377_mod5_family.py              # independent checker for the N = 377 mod-5 family (section 12)
     python3 -I check_skolem_degree2_certificates.py 200     # section 13, degree >= 2 congruence certificates + Theorem 13.3 (about 2 min; default 40)
+    python3 -I check_skolem_degree2_boundary.py              # section 13, Theorems 13.4-13.6 (about 5 s)
+    python3 independent-break-20261223/claimB.py degree2_sweep_n2_plus_n_norm3000.jsonl   # independent attack (see folder; claimA.py, selftest.py, structB.py too)
     python3 -I check_skolem_degree2_sweep.py                 # section 13 sweep, re-verifies 3,340 stored certificates (about 20 min; takes first/last row args)
     python3 -I check_skolem_writeup_edge.py                  # extra edge test of the Main Theorem (m > 1, t up to 5, negative a)
 
 ## Handoff for Codex Astra 2
 
 - **Proved:** see Labels. This file is a self-contained write-up of PRs #14 and #16 to #23: one anchor principle (section 2), certificates for single sequences (section 3), families at one prime (section 4), and families for every past-frontier pair (sections 5 to 7).
-- **Newest (section 13):** degree >= 2 polynomial parts bring congruence certificates back; 398 of 398 random zero-free cases and all 3,340 zero-free n² + n sequences over root pairs below norm 3000 certified, checkers independent of the search; Theorem 13.3 proves an exact mod-32 criterion for n² with z ≡ 1 mod 4 at every norm. Open there: prove the heuristic (no profinite zero for generic quadratic P) for some explicit infinite family beyond residue classes.
+- **Newest (section 13):** degree >= 2 polynomial parts bring congruence certificates back; 398 of 398 random zero-free cases and all 3,340 zero-free n² + n sequences over root pairs below norm 3000 certified, checkers independent of the search; Theorem 13.3 proves an exact mod-32 criterion for n² with z ≡ 1 mod 4 at every norm. Open there: prove the heuristic (no profinite zero for generic quadratic P) for some explicit infinite family beyond residue classes. Dec 23 later: an independent attack broke nothing; Theorem 13.6 classifies the polynomial parts where congruences can never help (exactly ±n + d); one prime alone settles only 23 of the 3,340, so the sweep is genuinely multi-prime. Open: no profinite zero for a fixed exponential part (Fact 13.1), for n² + n in general.
 - **Open:** a literature check by someone who knows the Skolem-conjecture literature (Bertók–Hajdu, Schinzel) and the p-adic Skolem papers; whether the write-up is worth a short note; the 2,207 open finite-list cases.
 - **Next step:** read sections 5 to 7 for errors, especially the proof of Theorem 10 (Γ ∩ F^(×2^e) = ⟨i⟩Γ^(2^e)) and the sign bookkeeping in Theorem 9. Then check section 8's comparison with Skolem Meets Schanuel against the paper itself.
 - **Run the checkers:** see Reproduce.
