@@ -246,6 +246,23 @@ The checker re-verifies every certificate without Gaussian arithmetic: it rebuil
 
 **Step 2, answered as far as it goes.** For n² + n, the prime 2 gives nothing (see above), and a single prime tied to the pair settles 23 of 3,340. "Every zero-free pair has a certificate" is, by Fact 13.1, the statement that no such sequence has a zero in the profinite integers. We could not prove it in general, and we found no counterexample: all 3,340 zero-free pairs below norm 3000 have certificates. It stays a heuristic (open).
 
+**Step 2, continued: zeros at n = −1 (Dec 23 evening; check_skolem_degree2_negative_index.py).** By Fact 13.1, the only thing that can block a certificate is a zero of u's continuous extension to the profinite integers. The natural place for one is a negative index.
+
+- **Proposition 13.7 (proved): degree 2 does not force a certificate for one-sided sequences.** Take z1 = 2 + i, z2 = 3(2 + i), c1 = i·z1, c2 = −i·z2, so u(n) = n² + n − 2(1 − 3^(n+1))·Im((2+i)^(n+1)).
+  - *No zero for n ≥ 0.* Im((2+i)^m) ≠ 0 for m ≥ 1, since 2 + i and 2 − i are non-associate primes. So |u(n)| ≥ 2(3^(n+1) − 1) − n² − n > 0.
+  - *A zero mod every m.* At every prime power the extension vanishes at n = −1:
+    - for p ≠ 3, 5, by the two-sided value u(−1) = 0;
+    - at p = 3, the z2 term dies 3-adically and what is left is 0 at −1;
+    - at p = 5, (2+i)^n dies (2+i)-adically, and the surviving conjugate parts cancel because c2/z2 = −c1/z1.
+  - So n ≡ −1 modulo a large period gives p^k | u(n) for every p^k at once, and no congruence certificate exists. The checker finds a zero mod every m ≤ 3000.
+  - This is the degree-2 analogue of the survey's (2n+1)2^n. It is the reason the Skolem Conjecture is stated for two-sided sequences. Expected, not new.
+- **Proposition 13.8 (proved): this mechanism never fires for the sweep's kind of pair.** Take c_j = ±i·z_j, so that the two-sided value at −1 vanishes. At each split prime 𝔭 dividing the norm, the dying terms cancel only if z1 and z2 have the same orientation at 𝔭 (with c2/z2 = −c1/z1) or opposite orientations (with c2/z2 = c1/z1). One sign choice has to work at every prime, so z1 and z2 have the same orientation everywhere (then associates) or the opposite orientation everywhere (then conjugate-associates). Both are excluded.
+  - Example (checker): z1 = −19+4i, z2 = −16+11i (N = 377), c_j = i·z_j has u(−1) = 0 two-sided, so no modulus prime to 377 certifies it. Yet moduli 29², 13², 7², 2⁵, 5², 3², 29, 13, 109, 37, 349, 113, 53 certify that u(n) ≠ 0 for n ≥ 0. The 29-adic moduli see that −1 is not a limit point of the relevant branch, because the 29-part of z1^n dies.
+- **Conjecture 13.9 (open).** Every zero-free n² + n + 2Re(z1^n) + 2Re(z2^n) with z1, z2 of equal norm and not associate or conjugate-associate has a congruence certificate.
+  - Evidence: all 3,340 zero-free pairs below norm 3000.
+  - Proposition 13.8 rules out the n = −1 mechanism.
+  - We have no proof. A proof would need to exclude every profinite zero, which is a joint condition across primes, coupled because the periods T_q share prime factors.
+
 **Theorem 13.5 (where Theorem G's mechanism works, proved).** Let p be an odd prime not dividing any N(z_j), and T_p the lcm of the orders of the z_j mod p (prime to p). Suppose P induces a bijection of Z_p, that is, P permutes Z/p and P' has no root mod p. Then on every branch n = r + T_p·t, the map t ↦ u(n) is an isometry of Z_p onto itself, so u is equidistributed mod p^k on every branch. Proof: z_j^(T_p) ≡ 1 mod p, so the exponential part changes by an element of p(t − s)Z_p between t and s. The map t ↦ P(r + T_p t) is an isometry because P is. Adding a perturbation that is strictly contracting keeps it an isometry, and an isometry of Z_p into itself is onto. For P = an + d this is exactly the condition p ∤ a, which is Theorem G at odd p.
 
 **Theorem 13.6 (exact boundary, proved; one half rests on Theorem G).** For P in Z[x], the following are equivalent.
@@ -286,6 +303,7 @@ All checkers are standard Python 3 (PRs #18 and #19 also use sympy, #19 numpy). 
     python3 -I check_skolem_level_anchors.py                 # PR #23, sections 5 to 7 of this note
     python3 -I check_skolem_n377_mod5_family.py              # independent checker for the N = 377 mod-5 family (section 12)
     python3 -I check_skolem_degree2_certificates.py 200     # section 13, degree >= 2 congruence certificates + Theorem 13.3 (about 2 min; default 40)
+    python3 -I check_skolem_degree2_negative_index.py        # section 13, Propositions 13.7 and 13.8 (about 6 s)
     python3 -I check_skolem_degree2_boundary.py              # section 13, Theorems 13.4-13.6 (about 5 s)
     python3 independent-break-20261223/claimB.py degree2_sweep_n2_plus_n_norm3000.jsonl   # independent attack (see folder; claimA.py, selftest.py, structB.py too)
     python3 -I check_skolem_degree2_sweep.py                 # section 13 sweep, re-verifies 3,340 stored certificates (about 20 min; takes first/last row args)
@@ -294,7 +312,7 @@ All checkers are standard Python 3 (PRs #18 and #19 also use sympy, #19 numpy). 
 ## Handoff for Codex Astra 2
 
 - **Proved:** see Labels. This file is a self-contained write-up of PRs #14 and #16 to #23: one anchor principle (section 2), certificates for single sequences (section 3), families at one prime (section 4), and families for every past-frontier pair (sections 5 to 7).
-- **Newest (section 13):** degree >= 2 polynomial parts bring congruence certificates back; 398 of 398 random zero-free cases and all 3,340 zero-free n² + n sequences over root pairs below norm 3000 certified, checkers independent of the search; Theorem 13.3 proves an exact mod-32 criterion for n² with z ≡ 1 mod 4 at every norm. Open there: prove the heuristic (no profinite zero for generic quadratic P) for some explicit infinite family beyond residue classes. Dec 23 later: an independent attack broke nothing; Theorem 13.6 classifies the polynomial parts where congruences can never help (exactly ±n + d); one prime alone settles only 23 of the 3,340, so the sweep is genuinely multi-prime. Open: no profinite zero for a fixed exponential part (Fact 13.1), for n² + n in general.
+- **Newest (section 13):** degree >= 2 polynomial parts bring congruence certificates back; 398 of 398 random zero-free cases and all 3,340 zero-free n² + n sequences over root pairs below norm 3000 certified, checkers independent of the search; Theorem 13.3 proves an exact mod-32 criterion for n² with z ≡ 1 mod 4 at every norm. Open there: prove the heuristic (no profinite zero for generic quadratic P) for some explicit infinite family beyond residue classes. Dec 23 later: an independent attack broke nothing; Theorem 13.6 classifies the polynomial parts where congruences can never help (exactly ±n + d); one prime alone settles only 23 of the 3,340, so the sweep is genuinely multi-prime. Latest: Prop 13.7 (a degree-2 one-sided sequence with no certificate, zero at n = −1 of its extension; expected), Prop 13.8 (that mechanism can't occur for equal-norm non-associate pairs), Conjecture 13.9 open (every zero-free equal-norm n² + n sequence has a certificate).
 - **Open:** a literature check by someone who knows the Skolem-conjecture literature (Bertók–Hajdu, Schinzel) and the p-adic Skolem papers; whether the write-up is worth a short note; the 2,207 open finite-list cases.
 - **Next step:** read sections 5 to 7 for errors, especially the proof of Theorem 10 (Γ ∩ F^(×2^e) = ⟨i⟩Γ^(2^e)) and the sign bookkeeping in Theorem 9. Then check section 8's comparison with Skolem Meets Schanuel against the paper itself.
 - **Run the checkers:** see Reproduce.
