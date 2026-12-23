@@ -165,6 +165,21 @@ if __name__ == '__main__':
         assert exact_terms(P0, c1, c2, n0+1)[n0] == 0
         if search(P0, c1, c2) is not None: tally['forced_zero_certified'] += 1
     print(f'Random ({N} each):', tally)
+    # Theorem 13.3: exact mod-32 criterion for n^2 + 2Re(c1 z1^n) + 2Re(c2 z2^n), z_j = 1 + 4 g_j
+    rng = random.Random(5); mism = 0
+    for _ in range(6000):
+        g1 = (rng.randint(-30, 30), rng.randint(-30, 30)); g2 = (rng.randint(-30, 30), rng.randint(-30, 30))
+        z1 = (1 + 4*g1[0], 4*g1[1]); z2 = (1 + 4*g2[0], 4*g2[1])
+        c1 = (rng.randint(-40, 40), rng.randint(-40, 40)); c2 = (rng.randint(-40, 40), rng.randint(-40, 40))
+        s_ = c1[0] + c2[0]; t_ = c1[0]*g1[0] - c1[1]*g1[1] + c2[0]*g2[0] - c2[1]*g2[1]
+        safe = s_ % 16 not in (0, 8, (14 + 8*t_) % 16)
+        w1 = w2 = (1, 0); hit = False
+        for n in range(64):                       # z^n mod 32 has period | 8, n^2 mod 32 period 16
+            if (n*n + 2*gmul(c1, w1, 32)[0] + 2*gmul(c2, w2, 32)[0]) % 32 == 0: hit = True; break
+            w1 = gmul(w1, z1, 32); w2 = gmul(w2, z2, 32)
+        mism += (safe == hit)
+    print('Theorem 13.3 mod-32 criterion exact on 6000 random tuples: mismatches =', mism)
+    fails += mism != 0
     fails += (tally['quad'] + tally['cubic'] != nonlin) + (tally['real_zero_certified'] != 0) + (tally['lin_bad_prime'] != 0) + (tally['forced_zero_certified'] != 0)
     print('ALL PASS' if fails == 0 else f'{fails} FAILURES')
     sys.exit(1 if fails else 0)

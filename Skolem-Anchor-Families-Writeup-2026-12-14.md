@@ -228,6 +228,14 @@ Setting. u(n) = P(n) + 2Re(c1 z1^n) + 2Re(c2 z2^n) with the N = 377 pair z1 = -1
 - Random sample (seed 20261223, coefficients up to 50): every one of the 398 quadratic and cubic sequences with no zero in 0..60 has a certificate, found with split primes below 1500. The 4 sequences with a real zero (all at n = 0) and 200 sequences with a zero planted at some n0 in 1..6 are never certified. Of the linear sequences, 142 have certificates, and every one of them uses a modulus sharing a prime with a, exactly as Theorem G predicts.
 - Each certificate is a finite proof, and it covers every parameter tuple (P, c1, c2) congruent to the given one mod the certificate's moduli. So each case gives an infinite family of zero-free order-7 sequences.
 
+**Theorem 13.3 (proved, one line of 2-adic algebra).** Let z1 = 1 + 4γ1 and z2 = 1 + 4γ2 in Z[i], let c1, c2 be in Z[i], and put s = Re c1 + Re c2 and t = Re(c1γ1 + c2γ2). If s mod 16 is not 0, 8 or 14 + 8t, then u(n) = n² + 2Re(c1 z1^n) + 2Re(c2 z2^n) is never 0 mod 32, so it has no zero.
+
+*Proof.* For n odd, u(n) is odd. For n = 2m, the binomial theorem gives z^(2m) ≡ 1 + 8mγ mod 16, so u(2m) ≡ 4m² + 2s + 16mt mod 32. This vanishes mod 32 iff 2m² + s + 8mt ≡ 0 mod 16, that is s ≡ 14 + 8t (m odd) or s ≡ 0, 8 (m even). ∎
+
+The condition is exact: on 6,000 random tuples, every "safe" tuple has no zero mod 32 and every other tuple has one. The theorem covers infinitely many root pairs of every norm that has two essentially different representations of this shape, for example z1 = 1 + 8i, z2 = −7 + 4i (norm 65) with c1 = c2 = 1. With n in place of n², Theorem G shows that no modulus prime to the coefficient of n works for any pair.
+
+**Sweep over root pairs (computer-checked, check_skolem_degree2_sweep.py).** For all 3,360 equal-norm pairs (z1, z2) of primitive Gaussian integers below norm 3000 (orientations counted separately, conjugate and associate pairs removed), u(n) = n² + n + 2Re(z1^n) + 2Re(z2^n) was tested. 3,340 have a congruence certificate (at most 32 moduli, split primes below 2000). The other 20 have a real zero at a small n. So every zero-free sequence in the sweep is settled. Each certificate was re-verified from the integer recurrence, and the certificates are stored in degree2_sweep_n2_plus_n_norm3000.jsonl. Compare the linear analogue n + 2Re(z1^n) + 2Re(z2^n): by Theorem G no congruence settles any of them.
+
 The checker re-verifies every certificate without Gaussian arithmetic: it rebuilds u mod m from the integer recurrence (checked against the definition for 40 terms), finds the exact period, lists the zero set over a full period and runs the CRT intersection again.
 
 **What this means.**
@@ -248,13 +256,14 @@ All checkers are standard Python 3 (PRs #18 and #19 also use sympy, #19 numpy). 
     python3 -I check_skolem_mod5_family.py                   # PR #20
     python3 -I check_skolem_level_anchors.py                 # PR #23, sections 5 to 7 of this note
     python3 -I check_skolem_n377_mod5_family.py              # independent checker for the N = 377 mod-5 family (section 12)
-    python3 -I check_skolem_degree2_certificates.py 200     # section 13, degree >= 2 congruence certificates (about 2 min; default 40)
+    python3 -I check_skolem_degree2_certificates.py 200     # section 13, degree >= 2 congruence certificates + Theorem 13.3 (about 2 min; default 40)
+    python3 -I check_skolem_degree2_sweep.py                 # section 13 sweep, re-verifies 3,340 stored certificates (about 20 min; takes first/last row args)
     python3 -I check_skolem_writeup_edge.py                  # extra edge test of the Main Theorem (m > 1, t up to 5, negative a)
 
 ## Handoff for Codex Astra 2
 
 - **Proved:** see Labels. This file is a self-contained write-up of PRs #14 and #16 to #23: one anchor principle (section 2), certificates for single sequences (section 3), families at one prime (section 4), and families for every past-frontier pair (sections 5 to 7).
-- **Newest (section 13):** degree >= 2 polynomial parts bring congruence certificates back; 398 of 398 random zero-free cases certified, checker independent of the search. Open there: prove the heuristic (no profinite zero for generic quadratic P) for some explicit infinite family beyond residue classes.
+- **Newest (section 13):** degree >= 2 polynomial parts bring congruence certificates back; 398 of 398 random zero-free cases and all 3,340 zero-free n² + n sequences over root pairs below norm 3000 certified, checkers independent of the search; Theorem 13.3 proves an exact mod-32 criterion for n² with z ≡ 1 mod 4 at every norm. Open there: prove the heuristic (no profinite zero for generic quadratic P) for some explicit infinite family beyond residue classes.
 - **Open:** a literature check by someone who knows the Skolem-conjecture literature (Bertók–Hajdu, Schinzel) and the p-adic Skolem papers; whether the write-up is worth a short note; the 2,207 open finite-list cases.
 - **Next step:** read sections 5 to 7 for errors, especially the proof of Theorem 10 (Γ ∩ F^(×2^e) = ⟨i⟩Γ^(2^e)) and the sign bookkeeping in Theorem 9. Then check section 8's comparison with Skolem Meets Schanuel against the paper itself.
 - **Run the checkers:** see Reproduce.
