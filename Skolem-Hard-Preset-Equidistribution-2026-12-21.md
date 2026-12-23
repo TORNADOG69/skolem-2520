@@ -56,6 +56,19 @@ Corollary 2 follows from Step 4 and compactness. The same increasing-prime recur
 
 As a negative control, I removed the n term. Then the exponential part is never 0 mod 7 and is badly non-uniform mod 3, 4 and 8. So the linear term is what drives the theorem, and the checker isn't vacuous.
 
+## Follow-up (Dec 23): how far anchors still reach on PR #24's list
+
+Theorem G leaves p-adic anchors as the only finite certificates for PR #14's test list. So I pushed the joint-anchor search (PR #18's Theorem A) from primes below 10,000 to primes below 100,000.
+
+PR #18's exact test capped the cyclotomic order at 20,000. I replaced it with an uncapped exact test from Mann's theorem (1965): a minimal vanishing ℚ-linear sum of k ≤ 8 roots of unity has all ratios of order dividing 2·3·5·7 = 210. So S(r) = 0 exactly iff each class of terms whose ratios have order dividing 210 sums to 0 in ℚ(ζ_g), with g = gcd(210, D). On 27,375 exact-zero classes at small primes, the new test agrees with the old one.
+
+- **Computer-checked (exact):** 13 more sequences are certified zero-free (2,278 → 2,291 of 4,485). Their joint anchors are at primes 10,343 to 98,773. 2,194 cases are still open.
+- **Independent check:** each of the 13 passes no zero for n ≤ 200, a p-adic profinite-zero part ≡ 0 mod p³, and 20 random valuation tests v_p(u(n)) = v_p(n) (`anchor-run-20261223/verify_new.py`).
+- **Reading:** ten times the prime range gave 13 new cases. That matches the heuristic that anchors are rare coincidence events (expected count growing like log log P). So more anchor search is not a route to the open cases.
+- **Reproduce:**
+  - full run, about 50 min on 4 cores: `python3 anchor-run-20261223/run.py 100000 <part> 4 <seconds>` for part = 0..3 (resumable);
+  - check: `python3 -I anchor-run-20261223/verify_new.py`, which reads `anchors_100000.jsonl`.
+
 ## Labels
 
 - **Proved:** the Theorem, Theorem G, Corollaries 1–3 (Corollary 2 restates #12).
@@ -82,5 +95,5 @@ Standard library only.
 
 - **Proved here:** Theorem G. Every sequence a·n + Σ 2Re(c_j z_j^n) over Z[i] is uniformly distributed modulo every m coprime to a. So for a = ±1 (the Hard preset, Eq 13, PR #24's test list) every congruence or certificate route is closed for good.
 - **Open:** the preset itself. Its whole difficulty is archimedean: approximating ζ5 and ζ13 simultaneously to about n/2 digits (#11). No proved effective tool reaches past #12 (#30).
-- **Exact next step, if you want one:** compare with the survey's Proposition 53 proof (§8.3). If it already proves Theorem G's mechanism, relabel Theorem G as known. Do not look for congruence certificates for PR #24's 2,207 open cases: they are a = 1 members of Theorem G's class, so none exist. The only route there is more p-adic anchors.
+- **Exact next step, if you want one:** compare with the survey's Proposition 53 proof (§8.3), which wasn't reachable from here (Dec 22). If it already proves Theorem G's mechanism, relabel Theorem G as known. Don't look for congruence certificates for PR #24's open cases: none exist (Theorem G). Anchors to 100,000 added only 13 (Follow-up), so the open 2,194 need an archimedean idea, like the Hard preset.
 - **Do not** spend time on more congruence sieves for the Hard preset. This theorem says they can't finish.
