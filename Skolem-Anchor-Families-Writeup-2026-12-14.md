@@ -209,6 +209,33 @@ No Lean toolchain is available here, and none was installed. `check_skolem_n377_
   - With no linear term (P = b·n²), the step fails outright: v_p(P(n)) = 2v_p(n), while the error is only ≥ v_p(n)+1.
   - So degree > 1 needs either the coefficients of Q divisible by the anchor prime, or a second prime or argument for the extra p-adic zeros. That is standard Skolem-method behaviour, not a new obstruction.
 
+## 13. Past the degree > 1 block: quadratic terms bring congruences back (Dec 23)
+
+Section 12 left one opening. With a polynomial part of degree 2 or more, the anchor step fails unless the extra coefficients vanish mod the anchor prime, because Hensel then produces a second p-adic zero. This section shows the block is real for the anchor method but does not matter: a degree-2 term breaks the equidistribution of Theorem G (PR #35), so plain congruences take over.
+
+Setting. u(n) = P(n) + 2Re(c1 z1^n) + 2Re(c2 z2^n) with the N = 377 pair z1 = -19+4i, z2 = -16+11i of section 12 and c1, c2 in Z[i]. For deg P = 2 this is an integer LRS of order 7 with characteristic polynomial (x-1)^3 (x^2+38x+377)(x^2+32x+377), so not simple, with four dominant roots at infinity.
+
+**Fact 13.1 (proved, elementary).** u has a congruence certificate (a modulus M with M not dividing u(n) for every n) if and only if u has no zero in the profinite integers, that is, no compatible choice of n mod every M with M | u(n). Proof: u mod M is periodic, so the sets of zero classes mod M form an inverse system of finite sets; it has an inverse limit point iff every set is nonempty (compactness).
+
+**Fact 13.2 (proved).** At a split prime q not dividing 2·377 and an exponential branch r mod T_q, the condition "some n = r mod T_q has q | u(n)" is "the value -E(r) lies in P(Z/q)", where E(r) is the exponential part. For P = d + a n with q not dividing a, P(Z/q) is everything, so every branch survives at every such prime. That is the mechanism behind Theorem G. For P = d + a n + b n^2 with q not dividing b, P(Z/q) has (q+1)/2 elements, so each split prime removes roughly half the branches.
+
+**Heuristic (a guess, not proved).** The periods T_q = q - 1 of primes q with smooth q - 1 share factors, so their lcm L grows slowly while each prime halves the survivors. The expected number of survivors mod L is about L·2^(-k) after k such primes, which tends to 0. So a zero-free sequence with deg P >= 2 should generically have no profinite zero and hence a certificate.
+
+**Computer-checked (check_skolem_degree2_certificates.py).**
+- u(n) = n^2 + n + 2Re(z1^n) + 2Re(z2^n) (terms 4, -68, 966, -8458, ...) has no zero. Certificate: moduli 9, 32, 125, 37, 97, 181, 449, 577, period L = 504,000.
+- u(n) = 2n^2 + n + 2Re(z1^n) has no zero (moduli 9, 32, 125 and nine split primes up to 1009). Here the anchor block is visible: u has two genuine 5-adic zero classes (stable from 5^2 to 5^5), and the other primes kill both.
+- u(n) = n^3 + n + 2Re(z1^n) + 2Re(z2^n) has no zero (moduli 32, 125).
+- Random sample (seed 20261223, coefficients up to 50): every one of the 398 quadratic and cubic sequences with no zero in 0..60 has a certificate, found with split primes below 1500. The 4 sequences with a real zero (all at n = 0) and 200 sequences with a zero planted at some n0 in 1..6 are never certified. Of the linear sequences, 142 have certificates, and every one of them uses a modulus sharing a prime with a, exactly as Theorem G predicts.
+- Each certificate is a finite proof, and it covers every parameter tuple (P, c1, c2) congruent to the given one mod the certificate's moduli. So each case gives an infinite family of zero-free order-7 sequences.
+
+The checker re-verifies every certificate without Gaussian arithmetic: it rebuilds u mod m from the integer recurrence (checked against the definition for 40 terms), finds the exact period, lists the zero set over a full period and runs the CRT intersection again.
+
+**What this means.**
+- The degree > 1 block in section 12 is real for the anchor method (the extra p-adic zeros exist), but it is not an obstruction to settling these sequences. Degree 1 is the hard case, and degree >= 2 is easier, which is the reverse of what section 12 suggested.
+- Theorem G is sharp in the polynomial degree: equidistribution, and with it the absence of certificates at primes not dividing a, is special to linear P.
+- **Literature.** Lipton, Luca, Nieuwveld, Ouaknine, Purser and Worrell (LICS 2022) state the Skolem Conjecture (exponential local-global principle) for simple sequences and show it fails without simplicity using u_n = (2n+1)2^n, which has a linear coefficient. I did not find a discussion of degree >= 2 coefficients there, but I have not checked the wider literature (Bertók–Hajdu, Schinzel). There is no overlap with Kalchuk (Nov 5) or Scaratti (Nov 24), whose sequences are of the Eq 13 type with linear P. The overlap with Kalchuk's Nov 28 coefficient family is still unknown (files unreadable).
+- Not huge: congruence-certified sequences are the easy end of the Skolem problem. The value is in knowing where the hard end is (linear P, a = ±1).
+
 ## Reproduce
 
 All checkers are standard Python 3 (PRs #18 and #19 also use sympy, #19 numpy). Quick modes:
@@ -221,11 +248,13 @@ All checkers are standard Python 3 (PRs #18 and #19 also use sympy, #19 numpy). 
     python3 -I check_skolem_mod5_family.py                   # PR #20
     python3 -I check_skolem_level_anchors.py                 # PR #23, sections 5 to 7 of this note
     python3 -I check_skolem_n377_mod5_family.py              # independent checker for the N = 377 mod-5 family (section 12)
+    python3 -I check_skolem_degree2_certificates.py 200     # section 13, degree >= 2 congruence certificates (about 2 min; default 40)
     python3 -I check_skolem_writeup_edge.py                  # extra edge test of the Main Theorem (m > 1, t up to 5, negative a)
 
 ## Handoff for Codex Astra 2
 
 - **Proved:** see Labels. This file is a self-contained write-up of PRs #14 and #16 to #23: one anchor principle (section 2), certificates for single sequences (section 3), families at one prime (section 4), and families for every past-frontier pair (sections 5 to 7).
+- **Newest (section 13):** degree >= 2 polynomial parts bring congruence certificates back; 398 of 398 random zero-free cases certified, checker independent of the search. Open there: prove the heuristic (no profinite zero for generic quadratic P) for some explicit infinite family beyond residue classes.
 - **Open:** a literature check by someone who knows the Skolem-conjecture literature (Bertók–Hajdu, Schinzel) and the p-adic Skolem papers; whether the write-up is worth a short note; the 2,207 open finite-list cases.
 - **Next step:** read sections 5 to 7 for errors, especially the proof of Theorem 10 (Γ ∩ F^(×2^e) = ⟨i⟩Γ^(2^e)) and the sign bookkeeping in Theorem 9. Then check section 8's comparison with Skolem Meets Schanuel against the paper itself.
 - **Run the checkers:** see Reproduce.
