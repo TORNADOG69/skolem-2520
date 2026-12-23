@@ -165,6 +165,50 @@ Not new and not claimed: any decision procedure, any result on the Hard preset o
   - A single hyperplane certified for every residue of A₁ + A₂.
   - Anything about real open instances.
 
+## 12. Break pass 2, nearest known results, a checkable case, and extensions (Dec 23)
+
+**Break pass 2 (fresh reproof of the Main Theorem from its statement).** I rederived Theorem 7 and Theorems 9/10 without the old text and checked every step.
+
+- Zeros have m | n, because u ≡ a·n mod m.
+- Odd n gives u odd.
+- 2^v ‖ n with 1 ≤ v ≤ t−2 gives u ≡ 2^v mod 2^{v+1}.
+- 2^t | n gives u ≡ 2^{t−1} mod 2^t. So a zero has 2^{t−1} ‖ n, hence n ≡ m·2^{t−1}·k mod p−1 with k odd, and ω^r = Ψ^k.
+- On that class φ(u(n)) = a·n + S_k + E with v_p(E) ≥ v_p(n) + 1 (binomial theorem).
+
+Edge cases:
+- **p | N(c):** allowed. The proof never needs φ(c) to be a unit.
+- **p | N(z):** excluded by hypothesis (2). Theorem 10 supplies p ∤ N.
+- **p | a:** excluded, since it's needed for v_p(a·n) = v_p(n).
+- **n = 0:** u(0) = 2ΣA_j ≠ 0 by condition (4).
+- **Exact versus mod p:** exactness is essential. If S_k ≡ 0 mod p but S_k ≠ 0, the branch function n ↦ a·n + S_k + E has derivative a ≢ 0 mod p, so it has a p-adic zero near −S_k/a. That zero isn't at 0, and the certificate fails. The A-type and B-type closed forms vanish identically, which is exact.
+- **Sharpness of e:** Theorem 9 is an "iff", so the A-type pattern is impossible at every level e ≤ max(v₂(g₊), v₂(g₋)). "Sharp" means sharp for this mechanism only. A B-type family (Theorem 9′) can exist at a lower level.
+
+No error found.
+
+**Nearest known results (honest placement).**
+- Theorem A (the anchor step v_p(u(n)) = v_p(n)) is the p-adic interpolation step of Skolem's method (Skolem 1934; Mahler–Lech). It is also the certificate shape of Bilu et al., *Skolem Meets Schanuel* (2022), there for simple sequences. It is not new.
+- Theorems 9 and 10 use only standard Kummer theory and Chebotarev.
+- The Eq 13 instance was proved first by Andrii Kalchuk (Zenodo, Nov 5 2026) and Daniele Scaratti (Zenodo, Nov 24 2026), with the same 23-adic anchor. Kalchuk's Nov 28 record adds "a coefficient-family extension". Its files couldn't be opened from here, so whether it already contains families like those of §§4–7 is **unknown**.
+- What may be new: the explicit infinite families for **every** past-frontier pair, at the computed and sharp level e. If Kalchuk's family turns out to contain them, the Main Theorem is a corollary-level packaging of known pieces and should be described that way.
+
+**A machine-checkable smallest case (PR #20 Theorem 1, N = 377).** Claim: for z₁ = −19+4i, z₂ = −16+11i, A₁ + A₂ odd and any B, n + 2Re((A₁+Bi)z₁ⁿ) + 2Re((A₂−Bi)z₂ⁿ) ≠ 0 for all n ≥ 0. The proof is three finite checks and one lemma:
+
+1. u(0) = 2(A₁+A₂) ≠ 0.
+2. (finite) Since z⁴ ≡ 1 mod 4, u mod 4 depends only on n and the coefficients mod 4. An exhaustive check shows every n with 4 | u(n) has n ≡ 2 mod 4.
+3. (finite) Embed i ↦ I ∈ Z₅ with I ≡ 2. For n ≡ 2 mod 4, the Teichmüller part of xⁿ is ω(x)² = (x/5). The four Legendre signs of z₁, z̄₁, z₂, z̄₂ are (1, −1, 1, −1), so S = Σ ε_k φ(c_k) vanishes identically in A₁, A₂, B (exactly, in Z[I]).
+4. (lemma) v₅((1+5y)ⁿ − 1) ≥ v₅(n) + 1, by the binomial theorem. So v₅(u(n)) = v₅(n) < ∞ for n ≥ 1.
+
+No Lean toolchain is available here, and none was installed. `check_skolem_n377_mod5_family.py` is new code that shares nothing with the other checkers. It checks steps 1–4 exhaustively or exactly, adds a valuation spot check on 3,000 random members, an exact search to n < 400, and a negative control (A₁ + A₂ even breaks step 2).
+
+**Extensions.**
+- **More pairs, order 8 and up (proved).** Theorem 7 already allows any number of terms and needs no equal norms. Theorem 10 applies to any finite set of odd-norm Gaussian integers. So for k pairs, a family exists at level e as soon as the A-type conditions for all pairs are simultaneously solvable mod 2^e in the column space of the joint exponent matrix. Each pair then gets A_{2j−1} = A_{2j}, and condition (4) applies to the total ΣA. This is mechanical: the same proof, nothing new.
+- **Polynomial term of degree > 1 (proved, with an obstruction).** Let P(n) = a·n + n²Q(n) with Q ∈ Z[n] and a odd, prime to pm.
+  - The 2-adic step is unchanged, because n²Q(n) has 2-adic valuation ≥ 2v ≥ v+1.
+  - The p-adic step goes through exactly when P(n) ≢ 0 mod p for every n ≢ 0 mod p in the zero class. For example, it goes through when P ≡ a·n mod p, that is, when every coefficient of Q is divisible by p.
+  - Otherwise, say P = a·n + b·n² with p ∤ b. Then n ≡ −a/b mod p is a simple root of P mod p, since P′ ≡ −a there. Hensel gives a genuine p-adic zero of the branch function in that class, so this prime certifies nothing there.
+  - With no linear term (P = b·n²), the step fails outright: v_p(P(n)) = 2v_p(n), while the error is only ≥ v_p(n)+1.
+  - So degree > 1 needs either the coefficients of Q divisible by the anchor prime, or a second prime or argument for the extra p-adic zeros. That is standard Skolem-method behaviour, not a new obstruction.
+
 ## Reproduce
 
 All checkers are standard Python 3 (PRs #18 and #19 also use sympy, #19 numpy). Quick modes:
@@ -176,6 +220,7 @@ All checkers are standard Python 3 (PRs #18 and #19 also use sympy, #19 numpy). 
     python3 -I check_skolem_anchor_families.py               # PR #19
     python3 -I check_skolem_mod5_family.py                   # PR #20
     python3 -I check_skolem_level_anchors.py                 # PR #23, sections 5 to 7 of this note
+    python3 -I check_skolem_n377_mod5_family.py              # independent checker for the N = 377 mod-5 family (section 12)
     python3 -I check_skolem_writeup_edge.py                  # extra edge test of the Main Theorem (m > 1, t up to 5, negative a)
 
 ## Handoff for Codex Astra 2
