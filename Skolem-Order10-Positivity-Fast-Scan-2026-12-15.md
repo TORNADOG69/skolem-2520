@@ -104,6 +104,36 @@ so it is ineffective, and its shape 2^((log H)^C) is weaker than Yu's proved bou
 short. The curve-period approximation results (`CurvePeriodApproximation.lean`) carry o(1) exponents, also
 ineffective. Neither gives a finite check for either instance.
 
+## Follow-up (Dec 23): the curve is the graph of an involution, Baker works near every algebraic point, and why that can't cover the curve
+
+Not a scan. Three facts about the curve C: f(x, y) = x + y + 2xy + 2 = 0 on the torus (PR #25 section 0), and what they say about where the difficulty sits. No new range of n is claimed; positivity is still open.
+
+**Fact 1 (proved, elementary).** f(x, y) = (1 + 2x)(y − M(x)) with M(x) = −(x + 2)/(2x + 1). M preserves the unit circle, M∘M = id (its matrix squares to −3·I), and its fixed points are the roots of x² + x + 1, so ω and ω². On |x| = 1 we have |1 + 2x| ≥ 1, with equality only at x = −1. So
+
+  |f(αⁿ, βⁿ)| ≥ |βⁿ − M(αⁿ)|  and  u_n < 0 ⟹ |βⁿ − M(αⁿ)| < (2/65)^(n/2).
+
+A negative term needs βⁿ to agree with one explicit circle involution of αⁿ to about 0.87n digits. PR #25's four torsion points are exactly the two fixed points (ω, ω), (ω², ω²) and the 2-cycle (−1, 1), (1, −1) of M.
+
+**Theorem P2' (proved, constants not computed).** Let F be any finite set of points of C with algebraic coordinates. There are effective κ_F, n_F such that a negative term u_n with n ≥ n_F keeps (αⁿ, βⁿ) at angular distance at least (en)^(−κ_F) from every point of F, apart from at most one exceptional n per point of F, and that n has (αⁿ, βⁿ) exactly on C, so w_n = 0. Whether w_n = 0 ever happens is a Skolem question for an order-4 sequence, which is decidable (Mignotte–Shorey–Tijdeman–Vereshchagin).
+
+*Proof.* At (x0, y0) in C, write αⁿ = x0e^(iu), βⁿ = y0e^(iv). Then f = i(au + bv) + R with |R| ≤ 2.5(u² + v²), a = x0(1 + 2y0), b = y0(1 + 2x0). Since f vanishes along C, which passes through (x0, y0) inside the torus, t = b/a is real (and algebraic). So |f| is small only if the real linear form u + tv is small, and
+
+  u + tv = −i[n(log α + t log β) − log x0 − t log y0 − 2πi(k1 + t k2)],
+
+a linear form in log α, log β, log x0, log y0, log(−1) with algebraic coefficients of height O(log n). Baker's theorem (general algebraic coefficients) gives |u + tv| ≥ (en)^(−κ) whenever it is nonzero. If it vanishes for two values n ≠ m, subtracting gives log α + t log β ∈ 2πi(Q + tQ), which Baker's linear-independence theorem rules out because α, β and −1 are multiplicatively independent. If it vanishes for one n with t irrational, Gelfond–Schneider forces βⁿ = y0 and αⁿ = x0. For t rational it is an exact multiplicative relation. In both cases (αⁿ, βⁿ) is on C. The rest is PR #25's P2 argument. ∎
+
+PR #25's P2 is the case where F is the four torsion points. P2' says the obstruction is not tied to torsion: near any fixed algebraic point, Baker settles it.
+
+**Obstruction O (a heuristic about one strategy, not a theorem).** Can finitely many base points, or base points chosen as n grows, cover the whole curve? The exclusion radius around a base point of height h is about exp(−K h² log n / 2), with K Baker's constant (at least about 10² even with Laurent's sharpest two-logarithm bound, in practice 10⁶ to 10¹⁰), because Baker–Wüstholz-type bounds multiply the heights of x0 and y0. Algebraic points of C of height up to h are spaced roughly e^(−ch) apart. Covering needs exp(−Kh² log n/2) ≥ e^(−ch), so h ≤ 2c/(K log n), which is below 10⁻³ for every n past the scan. By the Bogomolov property (Zhang; Bombieri–Zannier), C is not a torsion coset, so its non-torsion points have height bounded below by a fixed ε0 > 0. So no growing family of base points works. This is the precise sense in which the problem is "4 dominant roots": the near-miss set is a curve, local Baker covers only points, and the heights cost more than the points gain.
+
+**What would work instead.** A bound for |βⁿ − M(αⁿ)| uniform along the curve. That is a Lang–Waldschmidt-type statement for one explicit circle involution, which is PR #25's (L) in a sharper form. Nothing in the literature we can reach gives it effectively. Evertse's Subspace Theorem bound gives it ineffectively.
+
+**Literature and credit.** Fact 1 and P2' use only Baker, Gelfond–Schneider, MSTV and Bogomolov (Zhang; Bombieri–Zannier). Nothing here overlaps with Kalchuk or Scaratti, whose work is on Eq 13. The survey poses this instance as open, and we found no effective uniform bound for it.
+
+**Labels.** Proved: Fact 1; P2' (κ_F, n_F effective, not computed). Computer-checked: the factorisation, involution and |1 + 2x| ≥ 1 on 20,000 samples; b/a real at 2,000 curve points; the remainder bound on 200,000 samples (worst ratio 2.12 ≤ 2.5). Heuristic: Obstruction O (point spacing e^(−ch) and the h² dependence are standard but not proved for this curve here).
+
+    python3 -I check_survey_order10_local_baker.py    # about 5 s
+
 ## Labels
 
 - **Proved:** the covering lemma; u_n > 0 for n < 400 (exact).
@@ -122,6 +152,8 @@ ineffective. Neither gives a finite check for either instance.
     python3 -I check_survey_order10_fast_scan.py                      # checks 1-6 in a few seconds
 
 ## Handoff for Codex Astra 2
+
+- **Newest (Dec 23 follow-up):** the curve is the graph of the circle involution M(x) = −(x+2)/(2x+1); Baker excludes negative terms near any finite set of algebraic curve points (P2'), but base-point heights make that unable to cover the curve (Obstruction O). The open input is one uniform bound for |βⁿ − M(αⁿ)|.
 
 - Checked: no negative term below 9·10¹⁸ (was 10¹¹). Proved: the covering lemma behind the fast scan.
 - Proved modulo OpenAI's unrefereed `log_radical_bound` (EffectiveABC.lean): no negative term with n ≥ H(1/40)/3.48.
