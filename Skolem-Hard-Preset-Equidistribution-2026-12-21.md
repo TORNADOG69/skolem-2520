@@ -14,6 +14,13 @@ For every integer m ≥ 2 and every residue c, the set of n ≥ 0 with u(n) ≡ 
 
 **Context (literature).** The 2026 Skolem/Positivity survey already states, as its Proposition 53, that the sibling sequence Eq (8)/(13) (same roots X, Y, coefficients 2 and 4) has zeros modulo every m ≥ 2. Its §6.3 also describes Eq 13's sixteen 17-adic zeros, one per branch. I couldn't read the proof of Prop 53, because the host is not reachable from here. So for this shape, "zeros modulo every m" is known to the experts, and the Hard preset version is the expected analogue. The Exponential Local-Global Principle (Skolem's conjecture as used for LRS; Bertók–Hajdu; Conjecture 27 in the 2026 Skolem/Positivity survey) is stated for simple sequences only. The survey notes it fails for non-simple ones, and its example is a sequence with a polynomial factor 2n+1. The preset is non-simple, because the root 1 is double, but it has no polynomial factor. So nothing here contradicts a stated conjecture. What's added here: the exact density 1/m for every residue (not only 0), and the general Theorem G below. The mechanism is standard: a linear term makes p-adic interpolation an isometry. I found no general statement of it, but Prop 53 shows the experts know it for Eq 13. Novelty hasn't been checked by an expert.
 
+
+**Prior work on Eq 13 (added Dec 23).** The Eq 13 proof on main was not the first.
+- Andrii Kalchuk posted an elementary zero-freeness certificate for an order-six instance on Zenodo on Nov 5, 2026 (DOI 10.5281/zenodo.23964822). It uses congruences mod 3, 4, 16 and 23 plus a binomial lifting lemma. The record doesn't print the formula, but it describes the open order-6 case from the survey and from Nieuwveld's thesis, so it is almost certainly Eq 13.
+- Kalchuk followed with a Lean formalization and a "coefficient-family extension" on Nov 28 (DOI 10.5281/zenodo.24614180). Its files can't be read from here, so any overlap with our constructed families (#6, #14, #19–#23) is unchecked.
+- Daniele Scaratti posted a proof with Lean sources on Nov 24, 2026 (DOI 10.5281/zenodo.24507476): an odd multiple of 12, then 23-adic.
+- The Dec 11 note on main (DOI 10.5281/zenodo.25076696, aiXiv 2612.03712) uses the same mechanism and came after both.
+
 ## Theorem G (proved): the general statement
 
 Let u(n) = a·n + Σ_j 2Re(c_j z_j^n) with a ∈ Z and c_j, z_j ∈ Z[i] (any norms, units or not). Then for every m coprime to a and every residue c, the set of n ≥ 0 with u(n) ≡ c mod m has natural density exactly 1/m.
@@ -26,7 +33,7 @@ The proof is Steps 1–4 below, with three remarks.
 
 **Corollary 3 (proved).** These have zeros modulo every m ≥ 2:
 
-- Eq 13 (proved zero-free on main),
+- Eq 13 (proved zero-free on main, and earlier by Kalchuk and Scaratti; see below),
 - every certified member of PR #14's test list (2,278 sequences),
 - every a = 1 member of the families of PRs #19–#23 (for example n + 2Re((A+B₁i)(−18+i)^n) + 2Re((A+B₂i)(−17+6i)^n) with A odd, proved zero-free at p = 17).
 
