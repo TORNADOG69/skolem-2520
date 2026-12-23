@@ -110,6 +110,36 @@ What would finish any one sequence: an effective lower bound |f(n)| ≥ e^{−κ
 - **Checked:** the rank and place counts for all 11 pairs and the Hard preset; record minima for the Hard preset to 2·10⁶; the identity in (d). Run `python3 -I check_skolem_no_reduction.py` (about 2 s).
 - **Literature claim:** that no published effective result covers four dominant unit-circle terms with rank-3 roots. This follows Bilu et al. 2025's frontier, as in PR #24.
 
+## Follow-up 3 (Dec 23): the Dec 2026 decidability claims, and what they would give the Hard preset
+
+Two unrefereed preprints claim the missing archimedean input:
+- arXiv 2612.33319 (Dec 15; "GPT-6.3 Astra, piloted by Francesco Baccetti"; Lean at github.com/fcescob/skolem) claims Skolem in every order, the full zero set, and Positivity for simple sequences.
+- arXiv 2612.20630 (Kun He, Wenjie Jian, Dec 13) claims Positivity for simple sequences.
+
+Both rest on OpenAI's Dec 11 "Vojta's conjecture and strong Bombieri–Lang" (openai/math). arXiv was rate-limited from here, so I read the code instead (read only, nothing run or installed).
+
+**What is assumed (read from the code).**
+- `Audit.lean` in fcescob/skolem states:
+  - `decision`: a `ComputablePred` for "some term is 0";
+  - `zero_set`: a computable list of exceptional indices plus progressions;
+  - `uniform_bound`: computable P(N), B(N, M) such that a zero exists iff one exists at n ≤ B(N, M), with the zero set periodic mod P(N) past B;
+  - `positivity`.
+- The file itself checks that these depend only on `propext`, `Quot.sound` and `Classical.choice`. So nothing is taken as an axiom. Everything is meant to be a Lean proof, provided OpenAI's library is a proof.
+- The single arithmetic input is `OAI.NumberTheory.EffectiveVojta.Jacobian.integer_jacobian_bound : IntegerJacobianBound` (openai/math rev 0a7d702, `Jacobian/IntegerBound.lean`). It is transferred to number fields by `transfer_of_integerJacobianBound`, and `Effective/UnitBound.lean` turns it into a computable bound via a proof search.
+- `IntegerJacobianBound := IntegerJacobianEstimate 100` (`Jacobian/IntegerEstimate.lean`). The estimate applies only when **H ≥ exp^[100](n + c)**, with n ≥ 10 the dimension/degree bound. It also needs x to avoid all relations of degree up to exp^[100](n).
+- So the input is effective only beyond a tower of 100 exponentials. In OpenAI's words: "An absolute tower height … No effort is made to optimize it."
+
+**What it would compute for the Hard preset.** The order is 6. The coefficients are 10, −19, 532, −5267, 8970, −4225, and the initial values run up to 1,799,543, so M = 1,799,543. The algorithm would compute B(6, 1,799,543) and P(6), then check every n ≤ B (plus one period).
+
+**Derived independently: why the cutoff can't meet #12.** A zero n gives an exact vanishing of the 5-term sum x = (n, (4+i)Xⁿ, (4−i)X̄ⁿ, 34Yⁿ, 34Ȳⁿ). By Proposition R(a) it has no vanishing subsum, and its log-height is H ≍ (n/2)·log 65. Any Vojta/Subspace-type noncancellation bound has the shape "for H ≥ H₀, a non-degenerate vanishing (or e^{−κH}-small) S-unit sum is impossible". Here H₀ ≥ exp^[100](10).
+
+#12's range is n < 10^4341328 = exp(exp(16.1)) ≈ exp^[3](2.78), which is about 97 exponentials short. No finite search can close that gap. The same holds for the order-10 Positivity range of #31 (n < 9·10¹⁸) against a positivity cutoff of the same tower type.
+
+- **Read, not run:** the statements, imports and the tower height 100 are quoted from the Lean sources. I didn't build them, so I haven't confirmed the axiom check.
+- **Proved here (elementary):** the comparison of ranges.
+- **Guess:** that the proof search's B(6, M) is at least of the size of the threshold. The estimate is vacuous below exp^[100](10), so B can't be smaller there by this route. I haven't traced the search's output.
+- **Bottom line:** if OpenAI's library and fcescob/skolem are both correct, the Hard preset and the order-10 case are *decidable*. But neither is *decided* in practice: the cutoff is a tower of about 100 exponentials, and no computation reaches it. An unconditional resolution still needs either a usable explicit bound, or a version of the Jacobian estimate with tower height about 2 or 3.
+
 ## Labels
 
 - **Proved:** the Theorem, Theorem G, Corollaries 1–3 (Corollary 2 restates #12).
