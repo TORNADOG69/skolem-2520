@@ -127,6 +127,13 @@ The Main Theorem follows from Theorems 7 and 9. Consequences:
 
 ## 9. What is new and what is known
 
+**Prior work on Eq 13 (added Dec 23).** The Eq 13 proof on main was not the first.
+- Andrii Kalchuk posted an elementary zero-freeness certificate for an order-six instance on Zenodo on Nov 5, 2026 (DOI 10.5281/zenodo.23964822). It uses congruences mod 3, 4, 16 and 23 plus a binomial lifting lemma. The record doesn't print the formula, but it describes the open order-6 case from the survey and from Nieuwveld's thesis, so it is almost certainly Eq 13.
+- Kalchuk followed with a Lean formalization and a "coefficient-family extension" on Nov 28 (DOI 10.5281/zenodo.24614180). Its files can't be read from here, so any overlap with our constructed families (#6, #14, #19–#23) is unchecked.
+- Daniele Scaratti posted a proof with Lean sources on Nov 24, 2026 (DOI 10.5281/zenodo.24507476): an odd multiple of 12, then 23-adic.
+- The Dec 11 note on main (DOI 10.5281/zenodo.25076696, aiXiv 2612.03712) uses the same mechanism and came after both.
+
+
 Known (standard or in the literature):
 - Skolem's p-adic method and the fact that a p-adic analytic function on a residue class has finitely many zeros; the Teichmüller splitting and the valuation bound in Theorem A's proof.
 - Excluding residue classes by congruences, and the idea of a multi-prime certificate (Skolem conjecture; Skolem Meets Schanuel; Bacik et al.).
@@ -153,7 +160,7 @@ Not new and not claimed: any decision procedure, any result on the Hard preset o
   - An extra edge test outside the checkers: the pair (−18+i, −17+6i) at e = 2 at twelve primes (17 to 3793, including p with m = 21, 27, 81 and with s = 6, so t up to 5), negative a, |B| up to 10⁶: no zero for n < 250, and 1,440 valuation tests on the allowed classes.
   - Each source PR's own checks, now all on this branch (see Reproduce): brute force over full periods agrees with the ẑ recursion; ẑ ≡ 0 mod p³ or p⁴ at every certifying prime; no zero n ≤ 200; thousands of random valuation tests; exhaustive pinning; the e* and e_B* formulas on 210 listed and 60 random pairs (prime found at the formula's level, none one level lower); Theorem 10 on 16 random three-root sets.
 - **Guess / open:**
-  - Novelty (sections 8 and 9).
+  - Novelty (sections 8 and 9), including overlap with Kalchuk's Nov 28 coefficient-family extension, which hasn't been read.
   - Whether the 2,207 open cases of section 3 are all certifiable at some prime (heuristically yes, slowly; none shown uncertifiable).
   - A single hyperplane certified for every residue of A₁ + A₂.
   - Anything about real open instances.
