@@ -114,12 +114,14 @@ Normalize by the dominant modulus ρ. For Positivity a dominant real positive ro
 - **Real double + complex pair double (2 + 4).** Here u_n/ρ^n = n(A + 2Re(βe^(inθ))) + B + 2Re(γe^(inθ)).
   - If A < 2|β|, u is not positive.
   - If A > 2|β|, u is eventually positive, and a finite check settles it.
-  - If A = 2|β|, we are exactly in the family of §5: one angle.
+  - If A = 2|β|, the n-part is 2|β|n(1 + cos(nθ + φ)) with φ = arg β, so the problem is approximating the single point (π − φ)/(2π) by nα mod 1.
+    - When φ − π is an integer multiple of θ (for example β a real multiple of a power of z), this is the homogeneous family of §5 after an index shift.
+    - Otherwise it is the inhomogeneous version for the same single angle. Our §5 does not cover that case; Ouaknine–Worrell's hardness uses the homogeneous one.
 - **Real double + two simple pairs, or real triple + one pair.** The n-term (or n²-term) dominates bounded oscillation, so u is eventually positive, effectively. Decidable.
 - **Complex pair triple (no real dominant root), or pair double + pair simple with no real root.** The top-degree oscillation changes sign. Not positive.
 - **Roots ρ and −ρ both dominant.** Split into even and odd subsequences of lower order.
 
-So **at order 6 every repeated-dominant configuration either is decided by size or reduces to approximating a single angle** (§5). No order-6 configuration needs two angles. The non-dominant repeated cases (dominant roots simple, repeated roots smaller) we did not classify; we expect, but have not checked, that they follow the simple-root methods.
+So **at order 6 every repeated-dominant configuration either is decided by size or reduces to approximating a single angle, homogeneously (§5) or inhomogeneously**. No order-6 configuration needs two angles. The non-dominant repeated cases (dominant roots simple, repeated roots smaller) we did not classify; we expect, but have not checked, that they follow the simple-root methods.
 
 **The first two-angle configuration is at order 8**, and its naive version is decided.
 
