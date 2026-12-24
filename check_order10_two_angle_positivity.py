@@ -7,15 +7,19 @@ import sys, itertools, mpmath
 from sympy.polys.matrices import DomainMatrix
 from sympy import ZZ
 J = int(sys.argv[1]) if len(sys.argv) > 1 else 665
+J0 = int(sys.argv[2]) if len(sys.argv) > 2 else 0   # optional start exponent, to run in chunks
 mpmath.mp.dps = int(0.61*J) + 200          # K = 8 M^2 has about 0.6 J digits
-a1 = mpmath.atan2(63, 16)/(2*mpmath.pi); a2 = mpmath.atan2(56, 33)/(2*mpmath.pi)
+A1REF = mpmath.atan2(63, 16)/(2*mpmath.pi); A2REF = mpmath.atan2(56, 33)/(2*mpmath.pi)
+a1, a2 = A1REF, A2REF
 def W(n):
     x1 = 2*mpmath.pi*n*a1; x2 = 2*mpmath.pi*n*a2
     return n*(2-mpmath.cos(x1)-mpmath.cos(x2)) - mpmath.sin(x1)
 def dist(x): return abs(x - mpmath.nint(x))
 s = 4; points = 0; cands = []; worst_floor_margin = mpmath.mpf(1)
-for j in range(0, J):
+for j in range(J0, J):
     M = 2**j; K = 8*M*M
+    mpmath.mp.dps = int(0.61*j) + 120      # enough for K*a_i and n*a_i at this scale
+    a1, a2 = +A1REF, +A2REF
     t1, t2 = K*a1, K*a2
     worst_floor_margin = min(worst_floor_margin, dist(t1+mpmath.mpf(1)/2), dist(t2+mpmath.mpf(1)/2)) if j > 3 else worst_floor_margin
     A1, A2 = int(mpmath.floor(t1)), int(mpmath.floor(t2))
@@ -32,6 +36,6 @@ for j in range(0, J):
         if n*max(dist(n*a1), dist(n*a2)) <= mpmath.pi/4:
             cands.append((n, W(n)))
 ok = all(w > 0 for n, w in cands) and worst_floor_margin > mpmath.mpf(10)**(-50)
-print('n in [1, 2^%d): lattice points in boxes %d, candidates %d %s' % (J, points, len(cands), [(n, mpmath.nstr(w, 5)) for n, w in cands]))
+print('n in [2^%d, 2^%d): lattice points in boxes %d, candidates %d %s' % (J0, J, points, len(cands), [(n, mpmath.nstr(w, 5)) for n, w in cands]))
 print('floor margin >', mpmath.nstr(worst_floor_margin, 3))
-print('ALL PASS: W_n > 0 for 1 <= n < 2^%d' % J if ok else 'FAIL')
+print('ALL PASS: W_n > 0 for 2^%d <= n < 2^%d' % (J0, J) if ok else 'FAIL')
