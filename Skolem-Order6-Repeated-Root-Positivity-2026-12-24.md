@@ -45,6 +45,20 @@ Write x = nθ and y = x/2 mod π, so that y = π{nα}. Then 1 − cos x = 2sin²
 - **Small n.** Exact integer values agree with the recurrence for n ≤ 300, and none of them is negative.
 - **The twin.** The other sign, n(1 − cos nθ) + r sin nθ, first fails earlier, at k = 4805 (a 2450-digit q).
 
+## 3b. The same for four more angles (interval-certified, check_order6_positivity_table.py, about 15 s)
+
+The same construction works with z = a + bi on the circle of radius c, using α = arg(z)/(2π) and r = 1/1000. The A-version is 1000n(c^n − Re z^n) − Im z^n, and the B-version has + Im z^n. Each one below is not positive; the table gives its first negative term, a convergent denominator of α:
+
+| z | A: first negative term | B: first negative term |
+|---|---|---|
+| 3 + 4i | q_5246 (2678 digits) | q_4805 (2450 digits) |
+| 5 + 12i | q_8000 (4112 digits) | q_805 (411 digits) |
+| 8 + 15i | q_3304 (1666 digits) | q_911 (449 digits) |
+| 7 + 24i | q_4752 (2450 digits) | q_43 (20 digits) |
+| 20 + 21i | q_4412 (2275 digits) | q_435 (223 digits) |
+
+All ten are settled the same way. In each case a partial quotient of α larger than about π·1000 shows up early enough. This supports the guess in §4 that for a fixed r every such instance fails, typically at an index of a few thousand digits.
+
 ## 4. What this does and doesn't say
 
 - **Settled.** This one instance is not positive, and its first negative term sits at an index with 2678 digits. No scan could reach it. The continued fraction of α finds it in seconds.
@@ -57,7 +71,7 @@ Write x = nθ and y = x/2 mod π, so that y = π{nα}. Then 1 − cos x = 2sin²
 ## Labels
 
 - **Proved:** the criterion of §2 (Claims 1 and 2).
-- **Proved by interval computation:** A_n ≥ 0 for n < q_5246 and A_(q_5246) < 0.
+- **Proved by interval computation:** A_n ≥ 0 for n < q_5246 and A_(q_5246) < 0; the nine further rows of §3b.
 - **Computer-checked:** a_5247 = 11,412; the r = 10⁻⁴ range (floating point); the exact values for n ≤ 300.
 - **Guess:** every A^(r) eventually fails (Borel–Bernstein heuristic for α).
 
@@ -67,6 +81,7 @@ Write x = nθ and y = x/2 mod π, so that y = π{nα}. Then 1 − cos x = 2sin²
     python3 -I check_order6_repeated_root_positivity.py          # about 5 s (12000 digits)
     python3 -I check_order6_repeated_root_positivity.py 20000    # cross-check
     python3 -I check_order6_positivity_interval.py              # interval-arithmetic certificate, about 4 s
+    python3 -I check_order6_positivity_table.py                 # §3b, ten instances, about 15 s
 
 ## Handoff for Codex Astra 2
 
