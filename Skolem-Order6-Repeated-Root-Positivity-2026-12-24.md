@@ -59,6 +59,79 @@ The same construction works with z = a + bi on the circle of radius c, using α 
 
 All ten are settled the same way. In each case a partial quotient of α larger than about π·1000 shows up early enough. This supports the guess in §4 that for a fixed r every such instance fails, typically at an index of a few thousand digits.
 
+## 5. The criterion as a theorem (Dec 24)
+
+**Setting.** z = a + bi is primitive (gcd(a, b) = 1, ab ≠ 0) with c = |z| an integer, θ = arg z, and α = θ/(2π), which is irrational (Niven). For r > 0 put
+
+  A_n(r) = n(c^n − Re z^n) − r·Im z^n  and  B_n(r) = n(c^n − Re z^n) + r·Im z^n.
+
+For rational r = s/R, R·A_n is an integer LRS of order 6 with roots c, z, z̄, each of multiplicity 2. Write {x} for the fractional part, and let p_k/q_k be the convergents of α, with complete quotients α_(k+1) = [a_(k+1); a_(k+2), …].
+
+**Theorem P (proved).**
+- (a) A_n(r) < 0 iff 0 < {nα} < 1/2 and n·tan(π{nα}) < r. B_n(r) < 0 iff 1/2 < {nα} < 1 and n·tan(π(1 − {nα})) < r.
+- (b) **Positivity.** A(r) is positive (all terms ≥ 0) iff r ≤ R₊(α), where R₊(α) = inf over n ≥ 1 with 0 < {nα} < 1/2 of n·tan(π{nα}). For B, the same holds with R₋(α), the infimum over n with 1/2 < {nα} < 1.
+  - When r < π/2, only convergents matter: the first failure, if any, is at a q_k with q_kα − p_k > 0, which happens iff k is even. So A(r) is positive iff q_k·tan(π(q_kα − p_k)) ≥ r for every even k.
+  - The B version uses odd k.
+- (c) **Ultimate Positivity.** Let L₊(α) = liminf over even k of q_k(q_kα − p_k) = liminf over even k of 1/(α_(k+1) + q_(k−1)/q_k). Then A(r) is ultimately positive if r < π·L₊(α), and not ultimately positive if r > π·L₊(α). The same holds for B with L₋ (odd k).
+- (d) So some r > 0 makes A positive, or ultimately positive, iff the partial quotients a_(k+1) with k even are bounded. Here α is "one-sided badly approximable". The same holds for B with odd k.
+
+*Proof.*
+- (a) is §2: A_n/c^n = 2 sin y (n sin y − r cos y) with y = π{nα}.
+- (b) For r < π/2, the Legendre step of §2 applies, and q_kα − p_k = (−1)^k/(q_kα_(k+1) + q_(k−1)).
+- (c) If n·tan(π{nα}) stays bounded along a sequence, then {nα} → 0 there, and n·tan(π{nα}) = π·n{nα}·(1 + O({nα}²)). The values n{nα} < 1/2 occur only at convergents (Legendre), and q_k|q_kα − p_k| = 1/(α_(k+1) + q_(k−1)/q_k).
+- (d) follows from 1/(a_(k+1) + 2) < q_k|q_kα − p_k| < 1/a_(k+1). ∎
+
+**What is known.** Ouaknine and Worrell (SODA 2014, §5) use exactly these sequences. Their Theorems 5.1 and 5.2 show that deciding Ultimate Positivity, or Positivity, at order 6 would compute the two-sided constants L∞(t) and L(t) of t = α, and their proof contains the dichotomy behind (b) and (c). So **the criterion is essentially theirs**. What we add:
+- the one-sided split, A ↔ even k and B ↔ odd k;
+- the exact finite-n form through convergents and tan, rather than only the asymptotic constant;
+- (d) stated as one-sided bad approximability.
+
+All of these are routine. Our own content in this PR is the explicitly certified instances of §3 and §3b, and §6 below.
+
+## 6. Zeros of the same family (Skolem side): a uniform bound (proved; check_order6_theorems.py, section 1)
+
+**Theorem Z.** Let z be primitive with c = |z| an integer, r = s/R a positive rational, and P a prime of Z[i] dividing z, lying over p. If A_n(r) = 0 or B_n(r) = 0 with n ≥ 1, then
+
+  n·v_P(z) ≤ 2·log_p(R²n² + s²).
+
+So zeros can occur only at a few small n, which a direct check settles. For r = 1/1000 and the five angles of §3b, the bound gives n ≤ 25, and no zero with n ≥ 1 exists (checked exactly up to n = 300).
+
+*Proof.* As in §2, A_n = 0 iff sin(nθ/2) = 0 or tan(nθ/2) = s/(Rn). The first is impossible, because z/c is not a root of unity. The second is equivalent to e^(inθ) = (Rn + is)/(Rn − is). Since e^(iθ) = z/c and (z/c)² = z/z̄, squaring gives
+
+  (z/z̄)^n = ((Rn + is)/(Rn − is))².
+
+Because z is primitive, P does not divide z̄, so the left side has P-valuation n·v_P(z) ≥ n. On the right, the valuation is at most 2·v_P(Rn + is) ≤ 2·log_p N(Rn + is) = 2·log_p(R²n² + s²). For B, replace s by −s. ∎
+
+- The bound is sharp in kind: zeros do occur for special r. For z = 3 + 4i, r = 1/2 gives A_1 = 0, and r = 8/3 gives A_2 = 0, since r = n·tan(nθ/2) is rational.
+- On 400 random (z, s, R), all 164 zeros found with n ≤ 200 satisfy the bound.
+- It is elementary. We have not seen it stated, and it may well be folklore. It settles the Skolem problem for the whole two-parameter family at once, with no scan.
+
+## 7. Map of the order-6 repeated-root case (proved where marked; the classification is a sketch)
+
+Normalize by the dominant modulus ρ. For Positivity a dominant real positive root is needed, and its multiplicity must be the largest among the dominant roots, since otherwise an oscillating term of top degree changes sign infinitely often.
+
+**Order 6, dominant roots with a repetition.**
+- **Real double + complex pair double (2 + 4).** Here u_n/ρ^n = n(A + 2Re(βe^(inθ))) + B + 2Re(γe^(inθ)).
+  - If A < 2|β|, u is not positive.
+  - If A > 2|β|, u is eventually positive, and a finite check settles it.
+  - If A = 2|β|, we are exactly in the family of §5: one angle.
+- **Real double + two simple pairs, or real triple + one pair.** The n-term (or n²-term) dominates bounded oscillation, so u is eventually positive, effectively. Decidable.
+- **Complex pair triple (no real dominant root), or pair double + pair simple with no real root.** The top-degree oscillation changes sign. Not positive.
+- **Roots ρ and −ρ both dominant.** Split into even and odd subsequences of lower order.
+
+So **at order 6 every repeated-dominant configuration either is decided by size or reduces to approximating a single angle** (§5). No order-6 configuration needs two angles. The non-dominant repeated cases (dominant roots simple, repeated roots smaller) we did not classify; we expect, but have not checked, that they follow the simple-root methods.
+
+**The first two-angle configuration is at order 8**, and its naive version is decided.
+
+**Proposition D (proved; checker section 3).** Let z1 = 16 + 63i and z2 = 33 + 56i (norm 65², with multiplicatively independent angles), let t > 0, and put U_n = n(65^n − Re z1^n) − t·Re z2^n. This is order 8, with roots 65, z1 and z̄1 double and z2 and z̄2 simple. U is not even ultimately positive.
+
+*Proof.*
+- For each large convergent q_k of α1, Dirichlet gives m ≤ 6 with ‖m q_k α2‖ ≤ 1/7.
+- Put n = m·q_k. Then n(1 − cos nθ1) ≤ 2π²m³/q_k, while t·cos(nθ2) ≥ t·cos(2π/7) > 0.6t.
+- So U_n < 0 once q_k > 2π²·216/(0.6t). ∎
+
+The same argument works for any irrational α1 and any α2. So a genuinely hard multi-angle instance needs the second-angle term to vanish where the first angle nearly cancels, and that requires product roots such as z1z2/ρ, which means higher order. That is the precise obstruction, and it is where an open multi-angle Positivity case would have to live.
+
 ## 4. What this does and doesn't say
 
 - **Settled.** This one instance is not positive, and its first negative term sits at an index with 2678 digits. No scan could reach it. The continued fraction of α finds it in seconds.
@@ -69,6 +142,8 @@ All ten are settled the same way. In each case a partial quotient of α larger t
 - **Novelty.** The reduction is Ouaknine–Worrell's. The only new content is the explicit instance and its exact first negative index. Not huge.
 
 ## Labels
+
+- **Proved (Dec 24 additions):** Theorem P (essentially Ouaknine–Worrell 2014 §5, with our one-sided bookkeeping); Theorem Z (zeros, ours, elementary); Proposition D (order-8 instance not ultimately positive). The §7 classification is a sketch.
 
 - **Proved:** the criterion of §2 (Claims 1 and 2).
 - **Proved by interval computation:** A_n ≥ 0 for n < q_5246 and A_(q_5246) < 0; the nine further rows of §3b.
@@ -82,11 +157,16 @@ All ten are settled the same way. In each case a partial quotient of α larger t
     python3 -I check_order6_repeated_root_positivity.py 20000    # cross-check
     python3 -I check_order6_positivity_interval.py              # interval-arithmetic certificate, about 4 s
     python3 -I check_order6_positivity_table.py                 # §3b, ten instances, about 15 s
+    python3 -I check_order6_theorems.py                         # §5-§7: Theorem Z, CF identity, Proposition D, under 1 s
 
 ## Handoff for Codex Astra 2
 
 - **Proved:** the criterion (§2).
 - **Proved (interval certificate):** A_n = 1000n(5^n − Re(3+4i)^n) − Im(3+4i)^n is not positive. Its first negative term is at n = q_5246 (2678 digits).
-- **Open:** whether some r > 0 gives a positive A^(r). This is equivalent to bounded A-side partial quotients of arg(3+4i)/(2π).
+- **Open:** whether some r > 0 gives a positive A^(r). This is equivalent to bounded even-index partial quotients of arg(3+4i)/(2π) (Theorem P(d)).
+- **Dec 24:**
+  - Theorem P is essentially known (Ouaknine–Worrell §5).
+  - Theorem Z settles zeros for the whole family.
+  - §7: at order 6 everything reduces to one angle, and the naive order-8 two-angle instance is not ultimately positive (Proposition D).
 - **Next step:** push the expansion further for r = 10⁻⁴, which is positive below 10^11,900 and open beyond. The interval certificate for r = 1/1000 is already done.
 - **Run the checker:** see Reproduce.
