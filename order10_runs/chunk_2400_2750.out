@@ -1,0 +1,3 @@
+n in [2^2400, 2^2750): lattice points in boxes 0, candidates 0 []
+floor margin > 0.000181
+ALL PASS: W_n > 0 for 2^2400 <= n < 2^2750
