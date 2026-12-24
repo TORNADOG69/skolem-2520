@@ -169,8 +169,9 @@ Proposition D shows that putting the second angle only in a simple term fails: D
   - In each dyadic range [M, 2M), every n with n·max‖nα_i‖ ≤ π/4 gives a point of the lattice spanned by (4, ⌊Kα1⌋, ⌊Kα2⌋), (0, K, 0), (0, 0, K), with K = 8M², in the box |c0| < 8M, |c1|, |c2| < 9M.
   - The script LLL-reduces the basis, bounds the coefficients exactly with the rational inverse, and lists every lattice point in the box. A test against brute force on n < 2^17 (with the looser constant 20) found the same 75 values of n.
   - Result: the only n below 2^665 (about 10^200) that meets the lemma's condition is n = 1, and W_1/65 ≈ 0.277 > 0. So **W_n > 0 for every 1 ≤ n < 2^665**, and W has no zero there either (a zero also meets the condition).
+  - Extended in chunks (`python3 check_order10_two_angle_positivity.py J J0`, logs in order10_runs/): no lattice point at all in any box for 2^665 ≤ n < 2^2000. So **W_n > 0 for every 1 ≤ n < 2^2000 (about 10^602)**.
 - **Guess.** W is positive for all n ≥ 1.
-  - Evidence: for almost every pair (α1, α2), only finitely many n have n·max‖nα_i‖ ≤ π/4 (Borel–Cantelli, since Σ 1/n² converges), and our pair has none past n = 1 up to 10^200.
+  - Evidence: for almost every pair (α1, α2), only finitely many n have n·max‖nα_i‖ ≤ π/4 (Borel–Cantelli, since Σ 1/n² converges), and our pair has none past n = 1 up to 10^602.
   - What a proof needs: a lower bound n·max(‖nα1‖, ‖nα2‖) > π/4 for all n > 1, for arguments of Gaussian integers. Baker's method only gives each ‖nα_i‖ ≥ n^(−C) with a huge C, nowhere near c/n. So we know of no method that settles it, and we haven't seen this instance in the literature.
 - **Labels.** The lemma is elementary and its shape is standard. The instance, the independence argument and the certified range are ours.
 
@@ -215,6 +216,6 @@ Proposition D shows that putting the second angle only in a simple term fails: D
   - Theorem Z settles zeros for the whole family.
   - §7: at order 6 everything reduces to one angle, and the naive order-8 two-angle instance is not ultimately positive (Proposition D).
   - §8: the inhomogeneous single-angle subcase has an explicit instance (z = 3+4i, β = 5+12i), proved independent of the homogeneous family, zero-free, and not positive for R = 10 (exact) and R = 1000 (interval-certified, 280-digit witness).
-  - §9: order-10 two-angle instance W_n = n(2·65^n − Re z1^n − Re z2^n) − Im z1^n; W_n ≤ 0 forces n·max‖nα_i‖ ≤ π/4 (proved); exact lattice enumeration shows W_n > 0 for 1 ≤ n < 2^665. Positive for all n is a guess.
-- **Next step:** don't extend the r = 10⁻⁴ bound (positive below 10^29,900, recorded once). Open questions worth a try: for the §8 instance, is there an R that makes it positive (that needs a positive one-sided inhomogeneous constant of α at c, known only for special c); and for §9, either a proof that n·max‖nα_i‖ > π/4 for all n > 1 or a counterexample past 10^200.
+  - §9: order-10 two-angle instance W_n = n(2·65^n − Re z1^n − Re z2^n) − Im z1^n; W_n ≤ 0 forces n·max‖nα_i‖ ≤ π/4 (proved); exact lattice enumeration shows W_n > 0 for 1 ≤ n < 2^2000. Positive for all n is a guess.
+- **Next step:** don't extend the r = 10⁻⁴ bound (positive below 10^29,900, recorded once). Open questions worth a try: for the §8 instance, is there an R that makes it positive (that needs a positive one-sided inhomogeneous constant of α at c, known only for special c); and for §9, either a proof that n·max‖nα_i‖ > π/4 for all n > 1 or a counterexample past 10^602.
 - **Run the checker:** see Reproduce.
