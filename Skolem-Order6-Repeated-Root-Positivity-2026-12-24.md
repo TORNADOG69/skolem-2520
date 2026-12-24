@@ -140,7 +140,7 @@ The same argument works for any irrational α1 and any α2. So a genuinely hard 
 - **Not settled.** The family with smaller r. A_n^(r) is positive for every r below inf_k q_k tan(π(q_k α − p_k)) over the A-side convergents. Whether that infimum is positive is exactly whether the A-side partial quotients of arg(3+4i)/(2π) stay bounded. That is unknown, and it is the Diophantine question behind Ouaknine–Worrell's hardness theorem.
   - For a typical real number the partial quotients are unbounded (Borel–Bernstein), so we expect every A^(r) to fail eventually.
   - But no proof is known for this α.
-  - How far the expansion goes: with r = 10⁻⁴, a run at 24,000 digits found no A-side failure among the convergents up to about 10^11,900 (the +r twin failed at k = 17,283, an 8803-digit q). So A^(1/10000) is positive for every n < 10^11,900 (computer-checked, same caveat as above). Beyond that it is open.
+  - How far the expansion goes: with r = 10⁻⁴, a run at 24,000 digits found no A-side failure among the convergents up to about 10^11,900 (the +r twin failed at k = 17,283, an 8803-digit q). So A^(1/10000) is positive for every n < 10^11,900. A second run at 60,000 digits found no A-side failure up to about 10^29,900 (the +r twin's last failure seen was at an index of 19,100 digits). So it is positive for every n < 10^29,900 (computer-checked in floating point). Beyond that it is open, and we will not extend this bound further, since it is only a constant.
 - **Novelty.** The reduction is Ouaknine–Worrell's. The only new content is the explicit instance and its exact first negative index. Not huge.
 
 ## Labels
@@ -149,7 +149,7 @@ The same argument works for any irrational α1 and any α2. So a genuinely hard 
 
 - **Proved:** the criterion of §2 (Claims 1 and 2).
 - **Proved by interval computation:** A_n ≥ 0 for n < q_5246 and A_(q_5246) < 0; the nine further rows of §3b.
-- **Computer-checked:** a_5247 = 11,412; the r = 10⁻⁴ range (floating point); the exact values for n ≤ 300.
+- **Computer-checked:** a_5247 = 11,412; the r = 10⁻⁴ range up to 10^29,900 (floating point); the exact values for n ≤ 300.
 - **Guess:** every A^(r) eventually fails (Borel–Bernstein heuristic for α).
 
 ## Reproduce
@@ -170,5 +170,5 @@ The same argument works for any irrational α1 and any α2. So a genuinely hard 
   - Theorem P is essentially known (Ouaknine–Worrell §5).
   - Theorem Z settles zeros for the whole family.
   - §7: at order 6 everything reduces to one angle, and the naive order-8 two-angle instance is not ultimately positive (Proposition D).
-- **Next step:** push the expansion further for r = 10⁻⁴, which is positive below 10^11,900 and open beyond. The interval certificate for r = 1/1000 is already done.
+- **Next step:** push the expansion further for r = 10⁻⁴, which is positive below 10^29,900 and open beyond. The interval certificate for r = 1/1000 is already done.
 - **Run the checker:** see Reproduce.
