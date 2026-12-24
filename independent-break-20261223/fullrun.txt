@@ -1,0 +1,1 @@
+SUMMARY {'cert_ok': 3340, 'null_ok': 20}
