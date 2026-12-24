@@ -134,6 +134,26 @@ So **at order 6 every repeated-dominant configuration either is decided by size 
 
 The same argument works for any irrational α1 and any α2. So a genuinely hard multi-angle instance needs the second-angle term to vanish where the first angle nearly cancels, and that requires product roots such as z1z2/ρ, which means higher order. That is the precise obstruction, and it is where an open multi-angle Positivity case would have to live.
 
+## 8. The inhomogeneous single-angle case: an explicit instance (Dec 24)
+
+§7 left one order-6 subcase that §5 does not cover: the n-part has a phase β whose angle is not π plus a multiple of θ. Here is an explicit integer instance.
+
+- **Instance.** z = 3+4i = (2+i)², β = 5+12i = (3+2i)², R a positive integer,
+  V_n = R·n·(13·5^n + Re(β z^n)) − Im(β z^n), for n ≥ 1.
+  - Characteristic roots 5 (double), z and z̄ (double each): order 6, every dominant root repeated.
+  - V_0 = −12, so we ask Positivity from n = 1 on (the shift W_m = V_{m+1} is an LRS of the same order).
+- **Why it is inhomogeneous (proved).** Write α = θ/2π and c the fractional part of (π − φ)/2π, with φ = arg β. If c were in Zα + Q, some power (−β/13)^m would equal a root of unity times (z/5)^k. Unique factorization in Z[i] rules that out: the left side has 3+2i in it, the right side only 2+i and 2−i. So this is not a shift, rescaling or subsequence of the homogeneous family in §5.
+- **Criterion (proved, same computation as §2).** With y = π(nα − c),
+  V_n/(13·5^n) = 2 sin y · (n sin y + cos y / R).
+  So V_n < 0 exactly when nα − c lies just below an integer, at distance δ with n·tan(πδ) < 1/R.
+- **Zeros (proved, Theorem Z method).** sin y = 0 would mean β z^n = −13·5^n, impossible at the prime 3+2i (valuation 2 on the left, 1 on the right). Otherwise e^{2iy} = (Rn − i)/(Rn + i), and comparing valuations at 2+i gives n ≤ 2 log_5(R²n² + 1). For R = 10 and R = 1000 that means n ≤ 11 and n ≤ 25, and a direct exact check finds no zero for 0 ≤ n ≤ 80.
+- **Not positive (computer-checked).** We use Ostrowski's inhomogeneous expansion of c along the convergents of α to find a term that meets the criterion.
+  - R = 10: V_N < 0 at N = 1,335,069. Checked exactly in integers; |V_N| has 3,099,914 bits.
+  - R = 1000: V_N < 0 at an index N with 280 digits (stored in order6_inhom_witness_R1000.txt). Interval-certified with mpmath.iv: V_N/(13·5^N) ≈ −1.308·10⁻²⁸⁶.
+  - These are witnesses, not claimed to be the first negative terms.
+- **What it means.** The inhomogeneous order-6 case is no safer than the homogeneous one: small r still gives non-positive sequences, with first failures controlled by an inhomogeneous approximation constant of α at c. Deciding Positivity here for every r needs those constants, which nobody knows how to compute. So this subcase is at least as hard as §5. Our part is the explicit instance, the independence argument, the zero bound and the certified witnesses; the criterion is the routine adaptation of §2.
+- Checker: check_order6_inhomogeneous.py (about a minute, ALL PASS).
+
 ## 4. What this does and doesn't say
 
 - **Settled.** This one instance is not positive, and its first negative term sits at an index with 2678 digits. No scan could reach it. The continued fraction of α finds it in seconds.
@@ -154,6 +174,8 @@ The same argument works for any irrational α1 and any α2. So a genuinely hard 
 
 ## Reproduce
 
+- `python3 check_order6_inhomogeneous.py` (§8, about a minute)
+
     pip install mpmath          # the checker's only dependency
     python3 -I check_order6_repeated_root_positivity.py          # about 5 s (12000 digits)
     python3 -I check_order6_repeated_root_positivity.py 20000    # cross-check
@@ -170,5 +192,6 @@ The same argument works for any irrational α1 and any α2. So a genuinely hard 
   - Theorem P is essentially known (Ouaknine–Worrell §5).
   - Theorem Z settles zeros for the whole family.
   - §7: at order 6 everything reduces to one angle, and the naive order-8 two-angle instance is not ultimately positive (Proposition D).
-- **Next step:** push the expansion further for r = 10⁻⁴, which is positive below 10^29,900 and open beyond. The interval certificate for r = 1/1000 is already done.
+  - §8: the inhomogeneous single-angle subcase has an explicit instance (z = 3+4i, β = 5+12i), proved independent of the homogeneous family, zero-free, and not positive for R = 10 (exact) and R = 1000 (interval-certified, 280-digit witness).
+- **Next step:** don't extend the r = 10⁻⁴ bound (positive below 10^29,900, recorded once). Open questions worth a try: for the §8 instance, is there an R that makes it positive (that needs a positive one-sided inhomogeneous constant of α at c, known only for special c); and at order 7 to 8, find a dominant configuration with two independent angles that is not killed by Dirichlet as in Proposition D.
 - **Run the checker:** see Reproduce.
