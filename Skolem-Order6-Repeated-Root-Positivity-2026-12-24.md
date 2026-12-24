@@ -154,6 +154,26 @@ The same argument works for any irrational α1 and any α2. So a genuinely hard 
 - **What it means.** The inhomogeneous order-6 case is no safer than the homogeneous one: small r still gives non-positive sequences, with first failures controlled by an inhomogeneous approximation constant of α at c. Deciding Positivity here for every r needs those constants, which nobody knows how to compute. So this subcase is at least as hard as §5. Our part is the explicit instance, the independence argument, the zero bound and the certified witnesses; the criterion is the routine adaptation of §2.
 - Checker: check_order6_inhomogeneous.py (about a minute, ALL PASS).
 
+## 9. Two angles that Dirichlet doesn't kill: an order-10 instance (Dec 24)
+
+Proposition D shows that putting the second angle only in a simple term fails: Dirichlet makes the sequence negative. The other way is to put both angles in the n-part.
+
+- **Instance.** z1 = 16+63i = i(8−i)², z2 = 33+56i = −(4−7i)², both of modulus 65,
+  W_n = n·(2·65^n − Re z1^n − Re z2^n) − Im z1^n, for n ≥ 1 (W_0 = 0).
+  - Characteristic roots 65, z1, z̄1, z2, z̄2, each double: order 10, every dominant root repeated.
+  - With a = arg(2+i) and b = arg(3+2i), arg z1 = π/2 + 2(a − b) and arg z2 = π − 2(a + b). Unique factorization in Z[i] makes a, b and π linearly independent over Q, so α1 = arg z1/2π, α2 = arg z2/2π and 1 are independent. That rules out any reduction to one angle or to a shift of §5 or §8.
+- **Lemma (proved).** W_n ≤ 0 implies n·max(‖nα1‖, ‖nα2‖) ≤ π/4.
+  - Proof: W_n/65^n = n(1 − cos x1) + n(1 − cos x2) − sin x1 with x_i = 2πnα_i. Use 1 − cos x_i ≥ 8‖nα_i‖² and |sin x1| ≤ 2π‖nα1‖. Then W_n ≤ 0 gives 8n‖nα1‖² ≤ 2π‖nα1‖, so n‖nα1‖ ≤ π/4, and 8n‖nα2‖² ≤ 2π‖nα1‖ ≤ π²/(2n), so n‖nα2‖ ≤ π/4.
+  - So positivity of W is a question about simultaneous approximation of (α1, α2) at the scale c/n. Dirichlet only gives n^(−1/2), which is why Proposition D's trick does not apply.
+- **Computation (proved by exact enumeration, check_order10_two_angle_positivity.py, about 15 s).**
+  - In each dyadic range [M, 2M), every n with n·max‖nα_i‖ ≤ π/4 gives a point of the lattice spanned by (4, ⌊Kα1⌋, ⌊Kα2⌋), (0, K, 0), (0, 0, K), with K = 8M², in the box |c0| < 8M, |c1|, |c2| < 9M.
+  - The script LLL-reduces the basis, bounds the coefficients exactly with the rational inverse, and lists every lattice point in the box. A test against brute force on n < 2^17 (with the looser constant 20) found the same 75 values of n.
+  - Result: the only n below 2^665 (about 10^200) that meets the lemma's condition is n = 1, and W_1/65 ≈ 0.277 > 0. So **W_n > 0 for every 1 ≤ n < 2^665**, and W has no zero there either (a zero also meets the condition).
+- **Guess.** W is positive for all n ≥ 1.
+  - Evidence: for almost every pair (α1, α2), only finitely many n have n·max‖nα_i‖ ≤ π/4 (Borel–Cantelli, since Σ 1/n² converges), and our pair has none past n = 1 up to 10^200.
+  - What a proof needs: a lower bound n·max(‖nα1‖, ‖nα2‖) > π/4 for all n > 1, for arguments of Gaussian integers. Baker's method only gives each ‖nα_i‖ ≥ n^(−C) with a huge C, nowhere near c/n. So we know of no method that settles it, and we haven't seen this instance in the literature.
+- **Labels.** The lemma is elementary and its shape is standard. The instance, the independence argument and the certified range are ours.
+
 ## 4. What this does and doesn't say
 
 - **Settled.** This one instance is not positive, and its first negative term sits at an index with 2678 digits. No scan could reach it. The continued fraction of α finds it in seconds.
@@ -174,6 +194,8 @@ The same argument works for any irrational α1 and any α2. So a genuinely hard 
 
 ## Reproduce
 
+- `python3 check_order10_two_angle_positivity.py` (§9, about 15 s; pass a larger exponent J to go past 2^665)
+
 - `python3 check_order6_inhomogeneous.py` (§8, about a minute)
 
     pip install mpmath          # the checker's only dependency
@@ -193,5 +215,6 @@ The same argument works for any irrational α1 and any α2. So a genuinely hard 
   - Theorem Z settles zeros for the whole family.
   - §7: at order 6 everything reduces to one angle, and the naive order-8 two-angle instance is not ultimately positive (Proposition D).
   - §8: the inhomogeneous single-angle subcase has an explicit instance (z = 3+4i, β = 5+12i), proved independent of the homogeneous family, zero-free, and not positive for R = 10 (exact) and R = 1000 (interval-certified, 280-digit witness).
-- **Next step:** don't extend the r = 10⁻⁴ bound (positive below 10^29,900, recorded once). Open questions worth a try: for the §8 instance, is there an R that makes it positive (that needs a positive one-sided inhomogeneous constant of α at c, known only for special c); and at order 7 to 8, find a dominant configuration with two independent angles that is not killed by Dirichlet as in Proposition D.
+  - §9: order-10 two-angle instance W_n = n(2·65^n − Re z1^n − Re z2^n) − Im z1^n; W_n ≤ 0 forces n·max‖nα_i‖ ≤ π/4 (proved); exact lattice enumeration shows W_n > 0 for 1 ≤ n < 2^665. Positive for all n is a guess.
+- **Next step:** don't extend the r = 10⁻⁴ bound (positive below 10^29,900, recorded once). Open questions worth a try: for the §8 instance, is there an R that makes it positive (that needs a positive one-sided inhomogeneous constant of α at c, known only for special c); and for §9, either a proof that n·max‖nα_i‖ > π/4 for all n > 1 or a counterexample past 10^200.
 - **Run the checker:** see Reproduce.
