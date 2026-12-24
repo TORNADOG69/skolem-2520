@@ -144,4 +144,18 @@ try:
     fails += single != 23
 except FileNotFoundError:
     print('5. skipped (sweep file not found)')
+# 6. Theorem 13.10: n^2 + n + 2Re(z1^n) + 2Re(z2^n) with z1 = z2 = 1 mod p
+rng6 = random.Random(3); bad6 = 0
+for p in (3, 5, 7, 11, 13):
+    for _ in range(600):
+        g1 = (rng6.randint(-20, 20), rng6.randint(-20, 20)); g2 = (rng6.randint(-20, 20), rng6.randint(-20, 20))
+        z1 = (1 + p*g1[0], p*g1[1]); z2 = (1 + p*g2[0], p*g2[1]); t = g1[0] + g2[0]
+        safe = (t % p != 2) if p in (3, 5) else pow((-15) % p, (p-1)//2, p) == p - 1
+        if not safe: continue
+        mm = p*p if p in (3, 5) else p; w1 = w2 = (1, 0)
+        for n in range(4*p*mm):
+            if (n*n + n + 2*w1[0] + 2*w2[0]) % mm == 0: bad6 += 1; break
+            w1 = gm(w1, z1, mm); w2 = gm(w2, z2, mm)
+print('6. Theorem 13.10 (z = 1 mod p; p = 3, 5 mod p^2 when t != 2; p = 7, 11, 13 mod p): safe cases with a zero:', bad6)
+fails += bad6 != 0
 print('ALL PASS' if fails == 0 else f'{fails} FAILURES'); sys.exit(1 if fails else 0)
